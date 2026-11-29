@@ -34,6 +34,26 @@ export function questoesGeradas(disciplina) {
   return cachePorDisciplina.get(disciplina);
 }
 
+// versão que devolve o controle ao navegador entre modelos: o banco inteiro não vira uma tarefa longa travando a tela
+const pausa = () => new Promise((r) => (globalThis.scheduler?.yield ? globalThis.scheduler.yield().then(r) : setTimeout(r, 0)));
+const emAndamento = new Map();
+export function questoesGeradasSemTravar(disciplina) {
+  if (cachePorDisciplina.has(disciplina)) return Promise.resolve(cachePorDisciplina.get(disciplina));
+  if (!emAndamento.has(disciplina)) {
+    emAndamento.set(disciplina, (async () => {
+      const saida = [];
+      for (const m of MODELOS.filter((x) => x.disciplina === disciplina)) {
+        saida.push(...variacoesDoModelo(m));
+        await pausa();
+      }
+      cachePorDisciplina.set(disciplina, saida);
+      emAndamento.delete(disciplina);
+      return saida;
+    })());
+  }
+  return emAndamento.get(disciplina);
+}
+
 export function questaoGeradaPorId(id) {
   const [, modeloId, n] = id.match(/^(g-.+)-(\d{3,})$/) ?? [];
   const modelo = modeloPorId.get(modeloId);

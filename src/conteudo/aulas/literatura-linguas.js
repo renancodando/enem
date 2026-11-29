@@ -1,4 +1,6 @@
 // Aulas de Literatura, Inglês e Espanhol — texto autoral. RNCWEB
+import { literatura, linguas } from './partes/linguagens-2.js';
+import artesCorpoTic from './partes/artes-corpo-tic.js';
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Linguagens, Códigos e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 
 export default [
@@ -135,5 +137,8 @@ Como em inglês: 5 questões de leitura, com enunciado em português, sobre text
       { frente: '“Polvo”', verso: 'Pó (polvo é “pulpo”).' }
     ],
     referencias: [matriz]
-  }
+  },
+  ...literatura,
+  ...linguas,
+  ...artesCorpoTic
 ];

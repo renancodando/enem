@@ -1,4 +1,5 @@
 // Aulas de Redação — texto autoral. RNCWEB
+import novas from './partes/redacao-2.js';
 const base = { area: 'redacao', disciplina: 'redacao', habilidades: [], revisao: { status: 'pendente' } };
 const cartilha = { texto: 'Inep — Redação no Enem: Cartilha do Participante (edição do ano da prova)', url: 'https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/outros-documentos' };
 
@@ -225,5 +226,6 @@ Os critérios podem ser ajustados entre edições. Leia a Cartilha do Participan
       { frente: 'Linhas copiadas dos textos motivadores…', verso: 'São desconsideradas na contagem.' }
     ],
     referencias: [cartilha]
-  }
+  },
+  ...novas
 ];

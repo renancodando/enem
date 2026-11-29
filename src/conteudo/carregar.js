@@ -33,7 +33,9 @@ export async function carregarQuestoes(disciplinas = INDICE.arquivosQuestoes, { 
   const listas = await Promise.all(disciplinas.filter((d) => INDICE.arquivosQuestoes.includes(d)).map((d) => carregarModulo(modulosQuestoes, `./questoes/${d}.js`)));
   if (!geradas) return listas.flat();
   const g = await geradores();
-  return [...listas.flat(), ...disciplinas.flatMap((d) => g.questoesGeradas(d))];
+  const extras = [];
+  for (const d of disciplinas) extras.push(...(await g.questoesGeradasSemTravar(d)));
+  return [...listas.flat(), ...extras];
 }
 
 export async function carregarQuestoesPorId(ids) {

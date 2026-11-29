@@ -1,4 +1,5 @@
 // Aulas de Português — texto autoral. RNCWEB
+import { portugues as novas } from './partes/linguagens-2.js';
 const base = { area: 'linguagens', disciplina: 'portugues', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Linguagens, Códigos e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 
@@ -195,5 +196,6 @@ Num anúncio de tênis: “Seus pés vão agradecer.”
       { frente: 'Paradoxo', verso: 'Ideias opostas na mesma afirmação, gerando aparente contradição.' }
     ],
     referencias: [matriz, { texto: 'CEGALLA, D. P. Novíssima gramática da língua portuguesa. São Paulo: Companhia Editora Nacional.' }]
-  }
+  },
+  ...novas
 ];

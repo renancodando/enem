@@ -20,11 +20,15 @@ export function criarSorteio(texto) {
   return r;
 }
 
-export const num = (v, casas = 2) => {
-  const arred = Math.round(v * 10 ** casas) / 10 ** casas;
-  return arred.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: casas });
+// toLocaleString com opções cria um Intl.NumberFormat novo a cada chamada — com 8 mil questões isso custava segundos
+const formatadores = new Map();
+const formatador = (min, max) => {
+  const chave = min * 10 + max;
+  if (!formatadores.has(chave)) formatadores.set(chave, new Intl.NumberFormat('pt-BR', { minimumFractionDigits: min, maximumFractionDigits: max }));
+  return formatadores.get(chave);
 };
-export const real = (v) => `R$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const num = (v, casas = 2) => formatador(0, casas).format(Math.round(v * 10 ** casas) / 10 ** casas);
+export const real = (v) => `R$ ${formatador(2, 2).format(v)}`;
 export const pct = (v, casas = 1) => `${num(v, casas)}%`;
 
 // certo + erros [{ valor, porque }] → 5 alternativas embaralhadas, sem repetição de texto

@@ -41,21 +41,21 @@ const geografia = [
     const a = r.escolha(CIDADES);
     return {
       enunciado: `Em linha reta, ${a} fica a ${km} km de outra cidade. Num mapa, essa distância aparece com ${num(cm, 1)} cm.\n\nA escala numérica desse mapa é`,
-      resolucao: `${km} km = ${(km * 100000).toLocaleString('pt-BR')} cm. Escala = ${num(cm, 1)} : ${(km * 100000).toLocaleString('pt-BR')} → **1 : ${esc.toLocaleString('pt-BR')}**.`,
+      resolucao: `${km} km = ${num(km * 100000, 0)} cm. Escala = ${num(cm, 1)} : ${num(km * 100000, 0)} → **1 : ${num(esc, 0)}**.`,
       ...montarAlternativas(r, esc, [
         { valor: esc / 1000, porque: 'Converteu km para metros, não para centímetros.' },
         { valor: esc * 10, porque: 'Errou a conversão por um fator 10.' },
         { valor: km * cm * 100000, porque: 'Multiplicou pela medida no mapa em vez de dividir.' },
         { valor: km / cm, porque: 'Dividiu sem converter as unidades.' }
-      ], (x) => `1 : ${Math.round(x).toLocaleString('pt-BR')}`)
+      ], (x) => `1 : ${num(Math.round(x), 0)}`)
     };
   }),
-  ge('densidade', 'ge-populacao', 'CH-H6', 1, null, (r) => {
+  ge('densidade', 'ge-populacao', 'CH-H6', 1, 'ge-populacao', (r) => {
     const area = r.passo(200, 9000, 100), dens = r.passo(5, 400, 5);
     const pop = area * dens;
     return {
-      enunciado: `Um município tem ${pop.toLocaleString('pt-BR')} habitantes e área de ${area.toLocaleString('pt-BR')} km².\n\nSua densidade demográfica é de`,
-      resolucao: `Densidade = população ÷ área = ${pop.toLocaleString('pt-BR')} ÷ ${area.toLocaleString('pt-BR')} = **${num(dens, 1)} hab/km²**. É uma média: não diz como a população se distribui dentro do município.`,
+      enunciado: `Um município tem ${num(pop, 0)} habitantes e área de ${num(area, 0)} km².\n\nSua densidade demográfica é de`,
+      resolucao: `Densidade = população ÷ área = ${num(pop, 0)} ÷ ${num(area, 0)} = **${num(dens, 1)} hab/km²**. É uma média: não diz como a população se distribui dentro do município.`,
       ...montarAlternativas(r, dens, [
         { valor: area / pop, porque: 'Inverteu a divisão (área ÷ população).' },
         { valor: dens * 10, porque: 'Errou uma casa decimal na divisão.' },
@@ -64,7 +64,7 @@ const geografia = [
       ], (x) => `${num(x, 3)} hab/km²`)
     };
   }),
-  ge('crescimento-vegetativo', 'ge-populacao', 'CH-H6', 2, null, (r) => {
+  ge('crescimento-vegetativo', 'ge-populacao', 'CH-H6', 2, 'ge-populacao', (r) => {
     const nat = r.passo(9, 30, 0.5), mort = r.passo(5, 12, 0.5);
     const certo = (nat - mort) / 10;
     return {

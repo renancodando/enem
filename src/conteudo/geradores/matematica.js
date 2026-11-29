@@ -351,7 +351,7 @@ export default [
       ], (v) => `${num(v, 0)} m²`)
     };
   }),
-  m('pitagoras', 'mt-semelhanca', 'MT-H8', 2, null, (r) => {
+  m('pitagoras', 'mt-semelhanca', 'MT-H8', 2, 'mt-semelhanca', (r) => {
     const base = r.escolha([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]]);
     const k = base[2] > 20 ? r.escolha([0.2, 0.5, 1]) : r.escolha([0.5, 1, 2, 3]);
     let [a, b, c] = base.map((v) => v * k);
@@ -377,8 +377,8 @@ export default [
     const cm = r.passo(2, 15, 0.5);
     const km = cm * esc / 100000;
     return {
-      enunciado: `Em um mapa de escala 1:${esc.toLocaleString('pt-BR')}, a distância entre ${r.escolha(CIDADES)} e uma cidade vizinha é de ${num(cm, 1)} cm.\n\nA distância real é de`,
-      resolucao: `${num(cm, 1)} cm × ${esc.toLocaleString('pt-BR')} = ${(cm * esc).toLocaleString('pt-BR')} cm = **${num(km, 2)} km** (1 km = 100.000 cm).`,
+      enunciado: `Em um mapa de escala 1:${num(esc, 0)}, a distância entre ${r.escolha(CIDADES)} e uma cidade vizinha é de ${num(cm, 1)} cm.\n\nA distância real é de`,
+      resolucao: `${num(cm, 1)} cm × ${num(esc, 0)} = ${num(cm * esc, 0)} cm = **${num(km, 2)} km** (1 km = 100.000 cm).`,
       ...montarAlternativas(r, km, [
         { valor: km * 10, porque: 'Errou a conversão de centímetros para quilômetros por um fator 10.' },
         { valor: km / 10, porque: 'Errou a conversão por um fator 10 para menos.' },
@@ -387,7 +387,7 @@ export default [
       ], (v) => `${num(v, 2)} km`)
     };
   }),
-  m('volume-litros', 'mt-grandezas', 'MT-H12', 1, 'mt-escalas', (r) => {
+  m('volume-litros', 'mt-grandezas', 'MT-H12', 1, 'mt-grandezas', (r) => {
     const c = r.passo(0.5, 3, 0.5), l = r.passo(0.5, 2, 0.5), h = r.passo(0.5, 2, 0.5);
     const certo = c * l * h * 1000;
     return {
@@ -401,7 +401,7 @@ export default [
       ], (v) => `${num(v, 0)} litros`)
     };
   }),
-  m('pfc', 'mt-combinatoria', 'MT-H2', 1, null, (r) => {
+  m('pfc', 'mt-combinatoria', 'MT-H2', 1, 'mt-combinatoria', (r) => {
     const a = r.int(2, 6), b = r.int(2, 6), c = r.int(2, 5);
     const ctx = r.escolha([['camisetas', 'calças', 'pares de tênis', 'combinações de roupa'], ['tipos de pão', 'recheios', 'sucos', 'combos de lanche'], ['cores de capa', 'tipos de papel', 'tamanhos', 'modelos de caderno']]);
     const certo = a * b * c;
@@ -416,7 +416,7 @@ export default [
       ], (v) => `${num(v, 0)}`)
     };
   }),
-  m('pa', 'mt-progressoes', 'MT-H2', 2, null, (r) => {
+  m('pa', 'mt-progressoes', 'MT-H2', 2, 'mt-progressoes', (r) => {
     const a1 = r.int(2, 50), rz = r.int(2, 15), n = r.int(8, 30);
     const certo = a1 + (n - 1) * rz;
     return {
@@ -430,7 +430,7 @@ export default [
       ], (v) => `${num(v, 0)} min`)
     };
   }),
-  m('pg', 'mt-progressoes', 'MT-H2', 2, null, (r) => {
+  m('pg', 'mt-progressoes', 'MT-H2', 2, 'mt-progressoes', (r) => {
     const a1 = r.escolha([1, 2, 3, 5, 10]), q = r.escolha([2, 3]), n = r.int(4, 8);
     const certo = a1 * q ** (n - 1);
     return {
@@ -447,7 +447,7 @@ export default [
       ], (v) => `${num(v, 0)} mil`)
     };
   }),
-  m('cilindro', 'mt-geometria-espacial', 'MT-H14', 2, null, (r) => {
+  m('cilindro', 'mt-geometria-espacial', 'MT-H14', 2, 'mt-geometria-espacial', (r) => {
     const raio = r.passo(0.5, 3, 0.5), h = r.passo(1, 6, 0.5);
     const certo = 3 * raio * raio * h * 1000;
     return {

@@ -194,7 +194,7 @@ const fisica = [
       ], (x) => `${num(x, 3)} m`)
     };
   }),
-  fi('calor', 'fi-termologia', 'CN-H21', 1, null, (r) => {
+  fi('calor', 'fi-termologia', 'CN-H21', 1, 'fi-termologia', (r) => {
     const m = r.escolha([200, 250, 500, 1000, 1500, 2000]), ti = r.escolha([15, 20, 22, 25]), tf = r.escolha([40, 50, 60, 80, 100]);
     const Q = m * 1 * (tf - ti);
     return {
@@ -208,7 +208,7 @@ const fisica = [
       ], (x) => `${num(x, 1)} cal`)
     };
   }),
-  fi('pressao', 'fi-hidrostatica', 'CN-H21', 2, null, (r) => {
+  fi('pressao', 'fi-hidrostatica', 'CN-H21', 2, 'fi-hidrostatica', (r) => {
     const h = r.int(2, 60);
     const p = 1e5 + 1000 * 10 * h;
     return {
@@ -223,7 +223,7 @@ const fisica = [
       ], (x) => `${num(x, 2)} × 10⁵ Pa`)
     };
   }),
-  fi('flutuacao', 'fi-hidrostatica', 'CN-H21', 2, null, (r) => {
+  fi('flutuacao', 'fi-hidrostatica', 'CN-H21', 2, 'fi-hidrostatica', (r) => {
     const [obj, min, max] = r.escolha([['um bloco de madeira', 400, 900], ['uma tábua de pinho', 450, 600], ['uma boia de espuma', 50, 250], ['um pedaço de cortiça', 150, 300], ['uma garrafa plástica fechada, parcialmente cheia', 300, 800]]);
     const d = r.passo(min, max, 25);
     const liq = r.escolha([['água doce', 1000], ['água do mar', 1025]]);
@@ -345,7 +345,7 @@ const quimica = [
       ], (x) => `pH ${num(x, 0)} (${x < 7 ? 'ácido' : x > 7 ? 'básico' : 'neutro'})`)
     };
   }),
-  qu('meia-vida', 'qu-radioatividade', 'CN-H24', 2, null, (r) => {
+  qu('meia-vida', 'qu-radioatividade', 'CN-H24', 2, 'qu-radioatividade', (r) => {
     const [iso, mv, un] = r.escolha([['iodo-131', 8, 'dias'], ['tecnécio-99m', 6, 'horas'], ['fósforo-32', 14, 'dias'], ['césio-137', 30, 'anos'], ['cobalto-60', 5, 'anos']]);
     const k = r.int(2, 5), m0 = r.escolha([16, 32, 40, 64, 80, 100, 128, 160, 200, 320]);
     const certo = m0 / 2 ** k;
