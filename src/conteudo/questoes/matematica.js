@@ -1,4 +1,6 @@
 // Questões autorais de Matemática — inéditas, escritas no estilo do Enem. Não são questões do Inep. RNCWEB
+import extras from './partes/matematica-2.js';
+
 const q = (dados) => ({ area: 'matematica', disciplina: 'matematica', autoral: true, ...dados });
 
 export default [
@@ -96,5 +98,6 @@ A Promoção I é mais vantajosa e a economia é de 144 − 140 = **R$ 4,00**.`,
       'R$ 56 é o desconto total da Promoção II, não a diferença entre as duas.',
       'R$ 60 é o desconto total da Promoção I, não a diferença entre as duas.'
     ]
-  })
+  }),
+  ...extras
 ];

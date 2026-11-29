@@ -1,4 +1,6 @@
 // Aulas de Matemática — texto autoral. RNCWEB
+import extras from './partes/matematica-2.js';
+
 export default [
   {
     id: 'mt-porcentagem',
@@ -219,5 +221,6 @@ O ENEM costuma colocar entre as alternativas os erros clássicos (somar porcenta
       { texto: 'IBGE — explicação sobre índices de preços e variação percentual (IPCA)', url: 'https://www.ibge.gov.br/explica/inflacao.php' }
     ],
     revisao: { status: 'pendente' }
-  }
+  },
+  ...extras
 ];
