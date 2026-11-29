@@ -1,4 +1,5 @@
 // Aulas de Geografia — texto autoral. RNCWEB
+import novas from './partes/geografia-2.js';
 const base = { area: 'humanas', disciplina: 'geografia', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências Humanas e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 const ibge = { texto: 'IBGE Educa — conteúdos de geografia do Brasil', url: 'https://educa.ibge.gov.br' };
@@ -165,5 +166,6 @@ Charges, gráficos de população urbana e rural, mapas de expansão urbana e te
       { frente: 'Por que enchentes aumentam nas cidades?', verso: 'Impermeabilização do solo, ocupação de várzeas e drenagem insuficiente.' }
     ],
     referencias: [matriz, ibge, { texto: 'SANTOS, M. A urbanização brasileira. São Paulo: Edusp.' }]
-  }
+  },
+  ...novas
 ];

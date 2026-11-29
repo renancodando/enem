@@ -1,4 +1,5 @@
 // Aulas de História — texto autoral. RNCWEB
+import novas from './partes/historia-2.js';
 const base = { area: 'humanas', disciplina: 'historia', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências Humanas e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 
@@ -203,5 +204,6 @@ Fontes muito usadas: canções censuradas, charges, depoimentos, documentos da C
       { frente: 'Diretas Já', verso: 'Campanha de 1984 por eleições diretas para presidente.' }
     ],
     referencias: [matriz, { texto: 'Comissão Nacional da Verdade — Relatório final (2014)', url: 'http://cnv.memoriasreveladas.gov.br' }, { texto: 'NAPOLITANO, M. 1964: história do regime militar brasileiro. São Paulo: Contexto.' }]
-  }
+  },
+  ...novas
 ];

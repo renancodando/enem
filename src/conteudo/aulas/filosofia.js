@@ -1,4 +1,5 @@
 // Aulas de Filosofia — texto autoral. RNCWEB
+import novas from './partes/filosofia-2.js';
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências Humanas e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 
 export default [
@@ -45,5 +46,6 @@ Iluminismo e Revolução Francesa (História), separação de poderes de Montesq
       { frente: '“Guerra de todos contra todos”', verso: 'Estado de natureza segundo Hobbes.' }
     ],
     referencias: [matriz, { texto: 'CHAUI, M. Convite à Filosofia. São Paulo: Ática.' }, { texto: 'ROUSSEAU, J.-J. Do Contrato Social (domínio público).', url: 'http://www.dominiopublico.gov.br' }]
-  }
+  },
+  ...novas
 ];

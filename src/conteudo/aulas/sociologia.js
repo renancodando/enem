@@ -1,4 +1,5 @@
 // Aulas de Sociologia — texto autoral. RNCWEB
+import novas from './partes/sociologia-2.js';
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências Humanas e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 
 export default [
@@ -51,5 +52,6 @@ Trechos dos autores ou situações atuais (trabalho, religião, consumo) pedindo
       { frente: 'Anomia', verso: 'Enfraquecimento das normas sociais (Durkheim).' }
     ],
     referencias: [matriz, { texto: 'GIDDENS, A. Sociologia. Porto Alegre: Penso.' }, { texto: 'QUINTANEIRO, T. et al. Um toque de clássicos: Marx, Durkheim e Weber. Belo Horizonte: UFMG.' }]
-  }
+  },
+  ...novas
 ];
