@@ -110,7 +110,6 @@ export async function gerarIndice() {
       laboratorios: labs.length
     },
     aulas,
-    mapas,
     questoesPorDisciplina,
     questoesPorTopico,
     questoesPorArea,
@@ -119,6 +118,10 @@ export async function gerarIndice() {
     niveisPorTopico,
     arquivosQuestoes: pacotesQuestoes.map((p) => p.nome)
   };
+  // a lista de mapas mora num arquivo próprio: só a página de mapas e a busca precisam dela, e o índice principal vai em toda página
+  const textoMapas = `// Arquivo gerado por scripts/gerar-indice.js — não edite à mão. RNCWEB\nexport const MAPAS_INDICE = ${JSON.stringify(mapas)};\n`;
+  const destinoMapas = path.join(pastaConteudo, 'indice-mapas.gerado.js');
+  if ((await readFile(destinoMapas, 'utf8').catch(() => '')) !== textoMapas) await writeFile(destinoMapas, textoMapas);
   const corpo = JSON.stringify(indice);
   const versao = createHash('sha1').update(corpo).digest('hex').slice(0, 10);
   const texto = `// Arquivo gerado por scripts/gerar-indice.js — não edite à mão. RNCWEB\nexport const INDICE = ${corpo};\nexport const VERSAO_CONTEUDO = '${versao}';\n`;

@@ -1,6 +1,6 @@
 {
   "condicoes": {
-    "data": "2026-11-29T15:25:33.650Z",
+    "data": "2026-11-29T20:15:53.795Z",
     "lighthouse": "12.6.1",
     "navegador": "Chromium headless (Playwright 1243)",
     "celular": "perfil móvel padrão do Lighthouse: Moto G Power emulado, 4G lento simulado (150 ms RTT, ~1,6 Mbps), CPU 4× mais lenta",
@@ -11,47 +11,47 @@
     {
       "perfil": "celular",
       "rota": "#/",
-      "desempenho": 100,
-      "acessibilidade": 100,
-      "boasPraticas": 100,
-      "seo": 100,
-      "fcp": "1.3 s",
-      "lcp": "1.7 s",
-      "lcpMs": 1668,
-      "tbt": "20 ms",
-      "cls": "0",
-      "si": "1.3 s",
-      "bytes": 88
-    },
-    {
-      "perfil": "celular",
-      "rota": "#/aula/mt-porcentagem",
-      "desempenho": 100,
+      "desempenho": 99,
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
       "fcp": "1.1 s",
-      "lcp": "1.4 s",
-      "lcpMs": 1357,
+      "lcp": "1.9 s",
+      "lcpMs": 1890,
       "tbt": "70 ms",
       "cls": "0",
       "si": "1.1 s",
-      "bytes": 121
+      "bytes": 101
+    },
+    {
+      "perfil": "celular",
+      "rota": "#/aula/mt-porcentagem",
+      "desempenho": 98,
+      "acessibilidade": 100,
+      "boasPraticas": 100,
+      "seo": 100,
+      "fcp": "1.5 s",
+      "lcp": "2.0 s",
+      "lcpMs": 1953,
+      "tbt": "70 ms",
+      "cls": "0",
+      "si": "1.5 s",
+      "bytes": 152
     },
     {
       "perfil": "celular",
       "rota": "#/questoes",
-      "desempenho": 100,
+      "desempenho": 99,
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
-      "fcp": "1.3 s",
-      "lcp": "1.6 s",
-      "lcpMs": 1592,
-      "tbt": "0 ms",
+      "fcp": "1.4 s",
+      "lcp": "2.0 s",
+      "lcpMs": 1975,
+      "tbt": "30 ms",
       "cls": "0",
-      "si": "1.3 s",
-      "bytes": 130
+      "si": "1.4 s",
+      "bytes": 356
     },
     {
       "perfil": "celular",
@@ -60,13 +60,13 @@
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
-      "fcp": "1.4 s",
-      "lcp": "1.9 s",
-      "lcpMs": 1852,
+      "fcp": "1.1 s",
+      "lcp": "1.2 s",
+      "lcpMs": 1211,
       "tbt": "90 ms",
       "cls": "0",
-      "si": "1.4 s",
-      "bytes": 101
+      "si": "1.1 s",
+      "bytes": 118
     },
     {
       "perfil": "desktop",
@@ -75,13 +75,13 @@
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
-      "fcp": "0.3 s",
+      "fcp": "0.4 s",
       "lcp": "0.4 s",
-      "lcpMs": 418,
+      "lcpMs": 441,
       "tbt": "0 ms",
       "cls": "0",
       "si": "0.4 s",
-      "bytes": 88
+      "bytes": 101
     },
     {
       "perfil": "desktop",
@@ -90,13 +90,13 @@
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
-      "fcp": "0.4 s",
+      "fcp": "0.3 s",
       "lcp": "0.4 s",
-      "lcpMs": 416,
+      "lcpMs": 357,
       "tbt": "0 ms",
-      "cls": "0.003",
+      "cls": "0.004",
       "si": "0.4 s",
-      "bytes": 121
+      "bytes": 152
     },
     {
       "perfil": "desktop",
@@ -105,13 +105,13 @@
       "acessibilidade": 100,
       "boasPraticas": 100,
       "seo": 100,
-      "fcp": "0.3 s",
-      "lcp": "0.4 s",
-      "lcpMs": 377,
+      "fcp": "0.4 s",
+      "lcp": "0.5 s",
+      "lcpMs": 492,
       "tbt": "0 ms",
-      "cls": "0.004",
-      "si": "0.3 s",
-      "bytes": 130
+      "cls": "0.003",
+      "si": "0.5 s",
+      "bytes": 356
     },
     {
       "perfil": "desktop",
@@ -122,17 +122,17 @@
       "seo": 100,
       "fcp": "0.4 s",
       "lcp": "0.5 s",
-      "lcpMs": 474,
-      "tbt": "20 ms",
+      "lcpMs": 467,
+      "tbt": "0 ms",
       "cls": "0",
       "si": "0.4 s",
-      "bytes": 101
+      "bytes": 118
     }
   ],
   "latenciaInteracao": {
-    "interacoes": 25,
-    "maiorMs": 72,
-    "p98Ms": 72,
+    "interacoes": 21,
+    "maiorMs": 88,
+    "p98Ms": 88,
     "condicao": "celular 412×823, toque, CPU 4× mais lenta (CDP)"
   }
 }

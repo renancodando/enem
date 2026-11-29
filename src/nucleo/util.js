@@ -41,11 +41,17 @@ export function rotuloDiaRelativo(dia) {
   return formatarData(dia, { curta: true });
 }
 
+// toLocaleDateString com opções cria um Intl novo a cada chamada; o calendário da Jornada chama isso centenas de vezes
+const formatadoresData = new Map();
 export function formatarData(entrada, { curta = false, hora = false } = {}) {
   const d = typeof entrada === 'string' && entrada.length === 10 ? deDia(entrada) : new Date(entrada);
-  const opcoes = curta ? { day: '2-digit', month: 'short' } : { day: '2-digit', month: 'long', year: 'numeric' };
-  if (hora) Object.assign(opcoes, { hour: '2-digit', minute: '2-digit' });
-  return d.toLocaleDateString('pt-BR', opcoes).replace('.', '');
+  const chave = `${curta}${hora}`;
+  if (!formatadoresData.has(chave)) {
+    const opcoes = curta ? { day: '2-digit', month: 'short' } : { day: '2-digit', month: 'long', year: 'numeric' };
+    if (hora) Object.assign(opcoes, { hour: '2-digit', minute: '2-digit' });
+    formatadoresData.set(chave, new Intl.DateTimeFormat('pt-BR', opcoes));
+  }
+  return formatadoresData.get(chave).format(d).replace('.', '');
 }
 
 const formatadorNumero = new Intl.NumberFormat('pt-BR');

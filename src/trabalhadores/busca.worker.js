@@ -4,6 +4,7 @@ import { TOPICOS } from '../conteudo/topicos.js';
 import { DISCIPLINAS, nomeDisciplina } from '../conteudo/catalogo.js';
 import { carregarQuestoes } from '../conteudo/carregar.js';
 import { textoPuro } from '../nucleo/marcacao.js';
+import { MAPAS_INDICE } from '../conteudo/indice-mapas.gerado.js';
 
 const normalizar = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -27,7 +28,7 @@ async function montarIndice() {
   const docs = PAGINAS.map(([titulo, link, extra]) => ({ tipo: 'Página', titulo, link, texto: extra }));
   for (const a of INDICE.aulas) docs.push({ tipo: 'Aula', titulo: a.titulo, link: `#/aula/${a.id}`, texto: `${a.resumoCurto} ${nomeDisciplina(a.disciplina)}`, sub: nomeDisciplina(a.disciplina) });
   for (const [disc, lista] of Object.entries(TOPICOS)) for (const t of lista) docs.push({ tipo: 'Assunto', titulo: t.nome, link: `#/trilhas/${DISCIPLINAS[disc].area}?disciplina=${disc}`, texto: nomeDisciplina(disc), sub: nomeDisciplina(disc) });
-  for (const m of INDICE.mapas) docs.push({ tipo: 'Mapa mental', titulo: m.titulo, link: `#/mapas/${m.id}`, texto: nomeDisciplina(m.disciplina), sub: nomeDisciplina(m.disciplina) });
+  for (const m of MAPAS_INDICE) docs.push({ tipo: 'Mapa mental', titulo: m.titulo, link: `#/mapas/${m.id}`, texto: nomeDisciplina(m.disciplina), sub: nomeDisciplina(m.disciplina) });
   const [{ default: glossario }, { TEMAS }] = await Promise.all([import('../conteudo/glossario.js'), import('../conteudo/redacao/temas.js')]);
   for (const g of glossario) docs.push({ tipo: 'Glossário', titulo: g.termo, link: `#/materiais/glossario?termo=${encodeURIComponent(g.termo)}`, texto: g.definicao, sub: nomeDisciplina(g.disciplina) });
   for (const t of TEMAS) docs.push({ tipo: 'Tema de redação', titulo: t.titulo, link: `#/redacao/escrever?tema=${t.id}`, texto: t.oficial ? `enem ${t.ano} oficial` : 'autoral', sub: t.oficial ? `Enem ${t.ano}` : 'Autoral' });

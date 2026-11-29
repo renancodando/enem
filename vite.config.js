@@ -8,7 +8,8 @@ function indiceDeConteudo() {
     name: 'indice-de-conteudo',
     async buildStart() { await gerarIndice(); },
     async handleHotUpdate({ file }) {
-      if (/src\/(conteudo\/(aulas|questoes|mapas|redacao)|conteudo\/flashcards|laboratorios\/registro)/.test(file)) await gerarIndice();
+      if (file.includes('.gerado.')) return;
+      if (/src\/(conteudo\/(aulas|questoes|mapas|redacao|geradores)|conteudo\/flashcards|laboratorios\/registro)/.test(file)) await gerarIndice();
     }
   };
 }

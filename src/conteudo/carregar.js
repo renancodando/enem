@@ -76,7 +76,8 @@ export const PREFIXO_QUESTAO = {
 };
 
 export async function carregarMapa(id) {
-  const meta = INDICE.mapas.find((m) => m.id === id);
+  const { MAPAS_INDICE } = await import('./indice-mapas.gerado.js');
+  const meta = MAPAS_INDICE.find((m) => m.id === id);
   if (!meta) return null;
   return (await carregarModulo(modulosMapas, `./mapas/${meta.arquivo}.js`)).find((m) => m.id === id) ?? null;
 }

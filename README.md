@@ -9,7 +9,7 @@ Plataforma educacional **100% gratuita**, sem cadastro, sem anúncios e sem serv
 | Sistema | O que faz |
 |---|---|
 | **Início** | Painel com meta, números reais do acervo, áreas, plano dos próximos dias, progresso por área e acesso rápido |
-| **Trilhas** | Matriz de Referência do Enem por área → disciplina → objetos de conhecimento (≈ 160), com domínio por tópico e habilidades |
+| **Trilhas** | Matriz de Referência do Enem por área → disciplina → objetos de conhecimento (168, todos com aula), com domínio por tópico e habilidades |
 | **Aulas** | Leitor com sumário, barra de leitura, modo leitura, tema papel, tamanho de fonte, anotações, exemplos resolvidos passo a passo, laboratórios embutidos, exercícios guiados com dicas, questões, resumo, fórmulas, flashcards e referências |
 | **Questões** | Banco com filtros (área, disciplina, assunto, dificuldade, origem, situação), busca, lista virtualizada, eliminação de alternativas, resolução comentada por alternativa, favoritas e anotações |
 | **Listas de exercícios** | Uma lista por assunto e nível (fácil, média, difícil, mista), corrigida como simulado, com histórico e caderno de erros |
@@ -61,15 +61,16 @@ Medição real com `npm run build && npm run medir` (Lighthouse 12.6.1, Chromium
 
 | Perfil | Rota | Desempenho | Acessibilidade | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|
-| Celular | `#/` | 100 | 100 | 1,7 s | 20 ms | 0 |
-| Celular | `#/aula/mt-porcentagem` | 100 | 100 | 1,4 s | 70 ms | 0 |
-| Celular | `#/questoes` | 100 | 100 | 1,6 s | 0 ms | 0 |
-| Celular | `#/jornada` | 99 | 100 | 1,9 s | 90 ms | 0 |
-| Desktop | todas as acima | 100 | 100 | 0,4–0,5 s | 0–20 ms | ≤ 0,004 |
+| Celular | `#/` | 99 | 100 | 1,9 s | 70 ms | 0 |
+| Celular | `#/aula/mt-porcentagem` | 98 | 100 | 2,0 s | 70 ms | 0 |
+| Celular | `#/questoes` (11.784 questões) | 99 | 100 | 2,0 s | 30 ms | 0 |
+| Celular | `#/jornada` | 99 | 100 | 1,2 s | 90 ms | 0 |
+| Desktop | todas as acima | 100 | 100 | 0,4–0,5 s | 0 ms | ≤ 0,004 |
 
 - **Celular:** perfil padrão do Lighthouse (Moto G Power emulado, 4G lento simulado, CPU 4× mais lenta).
-- **Latência de interação (proxy de INP):** 25 interações por toque com CPU 4× mais lenta — maior latência observada: **72 ms** (meta: < 200 ms). O Lighthouse de navegação não mede INP; usamos a Event Timing API.
-- Entre execuções, o desempenho no celular variou de 97 a 100. Resultados completos em `docs/desempenho.json`.
+- **Latência de interação (proxy de INP):** 21 interações por toque com CPU 4× mais lenta — maior latência observada: **88 ms** (meta: < 200 ms). O Lighthouse de navegação não mede INP; usamos a Event Timing API.
+- **Banco de questões:** com CPU 4× mais lenta, as 11.784 questões ficam prontas em ~2 s, sem tarefa acima de ~160 ms (`node scripts/medir-banco.js`). As variações são geradas fatiadas, devolvendo o controle ao navegador entre modelos.
+- Com a expansão do conteúdo, uma medição pegou a Jornada em 83 no celular; o perfil de CPU (`node scripts/perfilar.js jornada`) mostrou `Intl.DateTimeFormat` sendo recriado a cada data do calendário. Com o formatador em cache, três medições seguidas ficaram entre 98 e 99. Resultados completos em `docs/desempenho.json`.
 
 ## Qualidade
 

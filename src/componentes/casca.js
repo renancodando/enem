@@ -126,9 +126,10 @@ export function iniciarCasca() {
   atualizarIndicadores().catch(console.error);
   setTimeout(() => atualizarSino().catch(console.error), 1200);
   const topo = $('#topo');
-  const aoRolar = () => topo.toggleAttribute('data-rolado', scrollY > 6);
+  let rolado = null;
+  const aoRolar = () => { const r = scrollY > 6; if (r !== rolado) topo.toggleAttribute('data-rolado', (rolado = r)); };
   addEventListener('scroll', aoRolar, { passive: true });
-  aoRolar();
+  requestAnimationFrame(aoRolar); // ler scrollY já na montagem forçava um layout síncrono no meio do script
   instalarChipCronometro();
   instalarTeclado();
 }

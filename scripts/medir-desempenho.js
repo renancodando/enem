@@ -8,7 +8,8 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const CHROME = process.env.CHROME_PATH ?? ['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'].find(existsSync);
-const ROTAS = ['', 'aula/mt-porcentagem', 'questoes', 'jornada'];
+// ROTAS=jornada npm run medir mede só as rotas pedidas, sem sobrescrever o relatório oficial
+const ROTAS = process.env.ROTAS?.split(',') ?? ['', 'aula/mt-porcentagem', 'questoes', 'jornada'];
 const servidor = await preview({ preview: { port: 4180, strictPort: true }, logLevel: 'silent' });
 const chrome = await chromeLauncher.launch({ chromePath: CHROME, chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'] });
 
@@ -76,5 +77,7 @@ const condicoes = {
   servidor: 'vite preview local servindo o build de produção (sem CDN e sem compressão HTTP — em produção a compressão reduz ainda mais o tráfego)'
 };
 await mkdir('docs', { recursive: true });
-await writeFile('docs/desempenho.json', JSON.stringify({ condicoes, resultados: linhas, latenciaInteracao: inp }, null, 2));
-console.log('\nResultados salvos em docs/desempenho.json');
+if (!process.env.ROTAS) {
+  await writeFile('docs/desempenho.json', JSON.stringify({ condicoes, resultados: linhas, latenciaInteracao: inp }, null, 2));
+  console.log('\nResultados salvos em docs/desempenho.json');
+}
