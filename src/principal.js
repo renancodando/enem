@@ -33,9 +33,11 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
           }
         });
       });
+      // na primeira visita o SW assume a página (clients.claim) e dispara controllerchange: aí não há o que recarregar
+      const jaTinhaControlador = !!navigator.serviceWorker.controller;
       let recarregou = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (recarregou) return;
+        if (recarregou || !jaTinhaControlador) return;
         recarregou = true;
         location.reload();
       });

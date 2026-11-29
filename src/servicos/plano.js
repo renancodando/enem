@@ -39,8 +39,9 @@ export function gerarItens({ perfil, aulas, excluidas = new Set(), desempenho = 
     if (!filas.has(a.disciplina)) filas.set(a.disciplina, []);
     filas.get(a.disciplina).push(a);
   }
-  const passo = new Map([...filas.keys()].map((d) => [d, 0]));
   const pesoDisc = (d) => pesoArea(DISCIPLINAS[d]?.area, perfil, desempenho) * (PESO_DISCIPLINA[d] ?? .2);
+  // começa “meio passo” à frente: disciplinas de maior peso entram primeiro e as áreas se intercalam desde o 1º dia
+  const passo = new Map([...filas.keys()].map((d) => [d, 0.5 / pesoDisc(d)]));
   const proximaDisciplina = (evitar) => {
     let melhor = null;
     for (const [d, fila] of filas) {

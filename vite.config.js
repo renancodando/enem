@@ -91,6 +91,7 @@ export default defineConfig({
   },
   worker: { format: 'es' },
   server: { port: 5173, host: true },
-  preview: { port: 4173, host: true }
+  preview: { port: 4173, host: true },
+  test: { environment: 'node', include: ['testes/**/*.test.js'], setupFiles: ['testes/preparar.js'] }
 });
 // RNCWEB

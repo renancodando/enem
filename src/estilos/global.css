@@ -434,7 +434,7 @@ dialog.paleta { width: min(680px, calc(100vw - 20px)); margin-top: min(12vh, 120
 .paleta-lista span { display: grid; min-width: 0; }
 .paleta-lista strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .paleta-lista small { font-size: .76rem; color: var(--texto-3); }
-.paleta-dica { padding: 16px; color: var(--texto-3); font-size: .9rem; }
+.paleta-dica { padding: 16px 18px; color: var(--texto-3); font-size: .9rem; }
 /* RNCWEB — fim */
 /* itens de grid encolhem; sem isso um filho largo (tabela periódica, folha) estoura a página */
 .pagina > *, .secao > *, .duas-colunas > *, .coluna-lateral > *, .cartao > *, [data-ferramenta] > * { min-width: 0; }

@@ -7,7 +7,7 @@ import { baixarArquivo, formatarData } from '../nucleo/util.js';
 import { bancoDisponivel } from '../nucleo/banco.js';
 import { VERSAO_CONTEUDO, INDICE } from '../conteudo/indice.gerado.js';
 import { pacotesDisponiveis, baixarPacote, carregarTodoConteudo } from '../conteudo/carregar.js';
-import { nomeDisciplina } from '../conteudo/catalogo.js';
+import { nomeDisciplina, DISCIPLINAS } from '../conteudo/catalogo.js';
 import { gerarBackup, restaurarBackup, apagarProgresso } from '../servicos/backup.js';
 import { obterPerfil } from '../servicos/perfil.js';
 import { abrirDialogoMeta } from '../componentes/dialogo-meta.js';
@@ -15,6 +15,9 @@ import { abrirDialogoMeta } from '../componentes/dialogo-meta.js';
 const CHAVE_OFFLINE = 'enem-uniao:offline';
 const lerOffline = () => { try { return JSON.parse(localStorage.getItem(CHAVE_OFFLINE) || '{}'); } catch { return {}; } };
 const gravarOffline = (v) => { try { localStorage.setItem(CHAVE_OFFLINE, JSON.stringify(v)); } catch { /* ignora */ } };
+
+// pacotes podem juntar disciplinas (ex.: literatura-linguas); o nome legível sai das partes
+const rotuloPacote = (nome) => DISCIPLINAS[nome] ? nomeDisciplina(nome) : nome.split('-').map((p) => ({ linguas: 'Inglês e Espanhol' })[p] ?? nomeDisciplina(p)).join(', ').replace(/, ([^,]+)$/, ' e $1');
 
 const opcao = (nome, valor, atual, rotulo) => html`<label class="opcao"><input type="radio" name="${nome}" value="${valor}" ${String(atual) === String(valor) ? 'checked' : ''}><span>${rotulo}</span></label>`;
 
@@ -68,7 +71,7 @@ export default async function montar(alvo, { consulta }) {
         <div class="grade-cartoes">${['aulas', 'questoes'].flatMap((tipo) => pacotes[tipo].map((nome) => {
           const chave = `${tipo}:${nome}`;
           const ok = offline[chave] === VERSAO_CONTEUDO;
-          return html`<div class="linha-item">${bruto(icone(tipo === 'aulas' ? 'play-circulo' : 'check-quadrado'))}<span class="linha-item-texto"><strong>${tipo === 'aulas' ? 'Aulas' : 'Questões'} de ${nomeDisciplina(nome)}</strong><small>${tipo === 'questoes' ? `${INDICE.questoesPorDisciplina[nome] ?? 0} questões` : `${INDICE.aulas.filter((a) => a.arquivo === nome).length} aulas`}</small></span>
+          return html`<div class="linha-item">${bruto(icone(tipo === 'aulas' ? 'play-circulo' : 'check-quadrado'))}<span class="linha-item-texto"><strong>${tipo === 'aulas' ? 'Aulas' : 'Questões'} de ${rotuloPacote(nome)}</strong><small>${tipo === 'questoes' ? `${INDICE.questoesPorDisciplina[nome] ?? 0} questões` : `${INDICE.aulas.filter((a) => a.arquivo === nome).length} aulas`}</small></span>
             <button class="botao botao-pequeno ${ok ? '' : 'botao-primario'}" data-acao="baixar" data-tipo="${tipo}" data-nome="${nome}" ${ok ? 'disabled' : ''}>${ok ? 'Salvo' : 'Baixar'}</button></div>`;
         }))}</div>
         <p class="rotulo" data-progresso-offline></p>

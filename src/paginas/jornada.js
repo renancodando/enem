@@ -114,7 +114,7 @@ export default async function montar(alvo, { consulta }) {
       <section class="cartao secao">
         <div class="titulo-secao"><h2>Desempenho nas questões</h2></div>
         ${bruto(graficoLinhas({ titulo: 'Taxa de acerto por semana', rotulos: d.questoes.evolucaoSemanal.map((e) => formatarData(e.chave, { curta: true })), series: [{ nome: 'Taxa de acerto', valores: d.questoes.evolucaoSemanal.map((e) => e.taxa * 100) }], formatar: (v) => `${Math.round(v)}%`, maximo: 100 }))}
-        <nav class="abas" data-abas-desempenho>${[['area', 'Área'], ['disciplina', 'Disciplina'], ['topico', 'Assunto'], ['habilidade', 'Habilidade'], ['competencia', 'Competência']].map(([k, r], i) => html`<button type="button" data-aba="${k}" aria-selected="${i === 0}">${r}</button>`)}</nav>
+        <div class="abas" role="tablist" aria-label="Agrupar desempenho por" data-abas-desempenho>${[['area', 'Área'], ['disciplina', 'Disciplina'], ['topico', 'Assunto'], ['habilidade', 'Habilidade'], ['competencia', 'Competência']].map(([k, r], i) => html`<button type="button" role="tab" data-aba="${k}" aria-selected="${i === 0}">${r}</button>`)}</div>
         <div data-tabela-desempenho>${tabelaDesempenho(d.questoes.porArea, 'area')}</div>
       </section>
 

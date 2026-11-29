@@ -1,6 +1,7 @@
 // Lista virtualizada de altura fixa por linha: só existe no DOM o que está visível (+ folga). RNCWEB
 export function criarListaVirtual(contenedor, { alturaLinha = 76, folga = 6, renderizar, aoClicar }) {
   contenedor.classList.add('lista-virtual');
+  contenedor.tabIndex = 0;
   contenedor.innerHTML = '<div class="lista-virtual-trilho" role="list"></div>';
   const trilho = contenedor.firstElementChild;
   let itens = [];

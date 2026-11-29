@@ -6,6 +6,8 @@ const TECLAS = [
   ['sen(', 'cos(', 'tg(', 'log(', 'ln('], ['√(', '^', '!', '(', ')'], ['7', '8', '9', '÷', 'C'], ['4', '5', '6', '×', '⌫'], ['1', '2', '3', '−', '%'], ['0', ',', 'π', '+', '=']
 ];
 
+const NOMES = { 'sen(': 'seno', 'cos(': 'cosseno', 'tg(': 'tangente', 'log(': 'logaritmo na base 10', 'ln(': 'logaritmo natural', '√(': 'raiz quadrada', '^': 'potência', '!': 'fatorial', '(': 'abre parêntese', ')': 'fecha parêntese', '÷': 'dividir', '×': 'multiplicar', '−': 'menos', '+': 'mais', '%': 'porcentagem', 'C': 'limpar', '⌫': 'apagar último', '=': 'calcular', ',': 'vírgula', 'π': 'pi' };
+
 export default function montar(caixa) {
   const historico = [];
   let graus = true;
@@ -17,7 +19,7 @@ export default function montar(caixa) {
         <output class="visor-resultado" aria-live="polite">0</output>
       </div>
       <div class="calc-modo"><button type="button" class="botao botao-pequeno" data-modo aria-pressed="true">Graus</button><small>Trigonometria em graus (como no Enem). Toque para usar radianos.</small></div>
-      <div class="teclado">${TECLAS.flat().map((t) => html`<button type="button" class="tecla ${'=C⌫'.includes(t) ? 'tecla-acao' : /[÷×−+^%!]/.test(t) ? 'tecla-op' : ''}" data-tecla="${t}">${t.replace('(', '')}</button>`)}</div>
+      <div class="teclado">${TECLAS.flat().map((t) => html`<button type="button" class="tecla ${'=C⌫'.includes(t) ? 'tecla-acao' : /[÷×−+^%!]/.test(t) ? 'tecla-op' : ''}" data-tecla="${t}" aria-label="${NOMES[t] ?? t}">${t.length > 1 && t.endsWith('(') ? t.slice(0, -1) : t}</button>`)}</div>
       <ol class="historico-calc" aria-label="Histórico"></ol>
     </div>`;
   const entrada = $('#expr', caixa);

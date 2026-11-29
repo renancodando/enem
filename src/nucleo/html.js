@@ -9,8 +9,9 @@ class Bruto {
 
 export const bruto = (texto) => new Bruto(String(texto ?? ''));
 
+// booleano vira texto: aria-pressed="${true}" precisa sair "true", não vazio
 function serializar(valor) {
-  if (valor == null || valor === false || valor === true) return '';
+  if (valor == null) return '';
   if (valor instanceof Bruto) return valor.texto;
   if (Array.isArray(valor)) return valor.map(serializar).join('');
   return escapar(valor);

@@ -36,7 +36,7 @@ export default function montar(caixa) {
       <label class="campo"><span>Destacar categoria</span><select class="selecao" data-categoria><option value="">Todas</option>${Object.entries(CATEGORIAS).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></label>
     </div>
     <div class="tabela-periodica-rolagem">
-      <div class="tabela-periodica" role="grid" aria-label="Tabela periódica">
+      <div class="tabela-periodica" role="group" aria-label="Tabela periódica">
         ${ELEMENTOS.map((e) => {
           const p = posicao(e);
           return html`<button type="button" class="elemento" data-z="${e.z}" data-cat="${e.categoria}" style="grid-row:${p.linha};grid-column:${p.coluna}" aria-label="${e.nome}, número atômico ${e.z}"><small>${e.z}</small><strong>${e.simbolo}</strong><span>${e.nome}</span></button>`;

@@ -5,7 +5,7 @@
 .kpis-compactos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
 .kpis-compactos .kpi { padding: 12px; }
 .kpis-compactos .kpi strong { font-size: 1.25rem; }
-.mapa-dominio { display: grid; grid-template-columns: repeat(auto-fill, minmax(16px, 1fr)); gap: 4px; }
+.mapa-dominio { display: grid; grid-template-columns: repeat(auto-fill, minmax(24px, 1fr)); gap: 4px; }
 .celula-dominio { aspect-ratio: 1; border-radius: 4px; background: rgba(120, 220, 210, .08); transition: transform var(--t-rapida); }
 .celula-dominio:hover { transform: scale(1.3); }
 .dom-dominado { background: var(--verde) !important; }
