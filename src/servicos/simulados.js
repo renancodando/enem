@@ -15,15 +15,25 @@ export const FORMATOS = {
 // média de 3 minutos por questão é a referência clássica de ritmo no Enem
 export const MINUTOS_POR_QUESTAO = 3;
 
+// escritas à mão têm prioridade; geradas completam o que faltar, uma por modelo, pra não virar a mesma conta repetida
+export function escolherQuestoes(banco, quantidade) {
+  const escritas = embaralhar(banco.filter((q) => !q.gerada));
+  if (escritas.length >= quantidade) return escritas.slice(0, quantidade);
+  const porModelo = new Map();
+  for (const q of embaralhar(banco.filter((q) => q.gerada))) if (!porModelo.has(q.modelo)) porModelo.set(q.modelo, q);
+  return [...escritas, ...embaralhar([...porModelo.values()])].slice(0, quantidade);
+}
+
 export async function questoesParaFiltro(filtro = {}) {
   const arquivos = filtro.disciplina ? [filtro.disciplina] : filtro.area
     ? INDICE.arquivosQuestoes.filter((d) => AREAS.find((a) => a.id === filtro.area)?.disciplinas.includes(d))
     : INDICE.arquivosQuestoes;
-  const lista = await carregarQuestoes(arquivos);
+  const lista = await carregarQuestoes(arquivos, { geradas: filtro.origem !== 'escritas' });
   return lista.filter((q) =>
     (!filtro.area || q.area === filtro.area) &&
     (!filtro.disciplina || q.disciplina === filtro.disciplina) &&
     (!filtro.topico || q.topico === filtro.topico) &&
+    (!filtro.origem || (filtro.origem === 'geradas') === !!q.gerada) &&
     (!filtro.dificuldade || String(q.dificuldade) === String(filtro.dificuldade)) &&
     (!filtro.habilidade || q.habilidade === filtro.habilidade) &&
     (!filtro.competencia || competenciaDaHabilidade(q.habilidade) === filtro.competencia));
@@ -48,10 +58,10 @@ export async function criarSimulado({ tipo, filtro = {}, quantidade = 20, tempoM
     for (const area of formato.areas) {
       let banco = await questoesParaFiltro({ area });
       if (area === 'linguagens') {
-        const lem = embaralhar(banco.filter((q) => q.disciplina === lingua)).slice(0, 5);
-        const resto = embaralhar(banco.filter((q) => !['ingles', 'espanhol'].includes(q.disciplina))).slice(0, formato.porArea - lem.length);
+        const lem = escolherQuestoes(banco.filter((q) => q.disciplina === lingua), 5);
+        const resto = escolherQuestoes(banco.filter((q) => !['ingles', 'espanhol'].includes(q.disciplina)), formato.porArea - lem.length);
         banco = [...lem, ...resto];
-      } else banco = embaralhar(banco).slice(0, formato.porArea);
+      } else banco = escolherQuestoes(banco, formato.porArea);
       if (banco.length < formato.porArea) aviso += `${AREAS.find((a) => a.id === area).nome}: ${banco.length} de ${formato.porArea} questões disponíveis no banco. `;
       selecionadas.push(...banco);
     }
@@ -59,7 +69,7 @@ export async function criarSimulado({ tipo, filtro = {}, quantidade = 20, tempoM
     titulo ??= formato.titulo;
   } else {
     const banco = await questoesParaFiltro(filtro);
-    selecionadas = embaralhar(banco).slice(0, quantidade);
+    selecionadas = escolherQuestoes(banco, quantidade);
     if (selecionadas.length < quantidade) aviso = `Só existem ${selecionadas.length} questões com esses filtros por enquanto.`;
   }
   if (!selecionadas.length) return null;

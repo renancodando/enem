@@ -39,7 +39,8 @@ function camposConfiguracao(tipo, consulta) {
     case 'dificuldade': return `<label class="campo"><span>Dificuldade</span><select class="selecao" name="dificuldade">${Object.entries(DIFICULDADES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>${quantidade}`;
     case 'competencia': return `<label class="campo"><span>Competência</span><select class="selecao" name="competencia">${opcoesComp}</select></label>${quantidade}`;
     default: return `<div class="grade-filtros"><label class="campo"><span>Área</span><select class="selecao" name="area"><option value="">Todas</option>${opcoesArea}</select></label>
-      <label class="campo"><span>Dificuldade</span><select class="selecao" name="dificuldade"><option value="">Todas</option>${Object.entries(DIFICULDADES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>${quantidade}`;
+      <label class="campo"><span>Dificuldade</span><select class="selecao" name="dificuldade"><option value="">Todas</option>${Object.entries(DIFICULDADES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+      <label class="campo"><span>Origem</span><select class="selecao" name="origem"><option value="">Escritas primeiro, geradas completam</option><option value="escritas">Só escritas à mão</option><option value="geradas">Só geradas por modelo</option></select></label></div>${quantidade}`;
   }
 }
 
@@ -62,7 +63,7 @@ async function configurar(tipo, consulta) {
     acoes: [{ rotulo: 'Cancelar', valor: 'n', tipo: 'cancelar', classe: 'botao-fantasma' }, { rotulo: 'Começar', valor: 's', classe: 'botao-primario', icone: 'play' }]
   });
   if (valor !== 's') return;
-  const filtro = Object.fromEntries(['area', 'disciplina', 'topico', 'dificuldade', 'competencia'].filter((k) => dados[k]).map((k) => [k, dados[k]]));
+  const filtro = Object.fromEntries(['area', 'disciplina', 'topico', 'dificuldade', 'competencia', 'origem'].filter((k) => dados[k]).map((k) => [k, dados[k]]));
   const quantidade = Math.max(5, Math.min(180, Number(dados.quantidade) || 20));
   const tempoMin = dados.tempo ? Math.max(5, Number(dados.tempo)) : null;
   const sim = await criarSimulado({ tipo, filtro, quantidade, tempoMin, lingua: dados.lingua, titulo: tituloSimulado(tipo, filtro) });

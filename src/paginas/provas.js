@@ -19,6 +19,7 @@ function formato(ano) {
 }
 
 export default async function montar(alvo) {
+  const { ACERVO, COLETADO_EM } = await import('../conteudo/acervo-inep.js');
   const anos = [...new Set(TEMAS_OFICIAIS.map((t) => t.ano))].sort((a, b) => b - a);
   const desenhar = async () => {
     const registros = (await todos('provas')).sort((a, b) => a.registradoEm - b.registradoEm);
@@ -30,6 +31,7 @@ export default async function montar(alvo) {
             <p>As provas e gabaritos oficiais de ${anos.at(-1)} a ${anos[0]} estão no acervo público do Inep. Faça a prova impressa ou no PDF, corrija com o gabarito oficial e registre aqui seus acertos para acompanhar a evolução.</p></div>
           <a class="botao botao-primario" href="${FONTE_INEP.provas}" target="_blank" rel="noopener noreferrer">${bruto(icone('link'))}Acervo oficial do Inep</a>
         </header>
+        <p class="nota-honesta">${bruto(icone('link'))}<span>${Object.values(ACERVO).flat().reduce((s2, g) => s2 + g.arquivos.length, 0)} links oficiais de ${Object.keys(ACERVO).length} edições, coletados das páginas do Inep em ${formatarData(COLETADO_EM)}. Os arquivos ficam no servidor do Inep (download.inep.gov.br).</span></p>
         <p class="nota-honesta">${bruto(icone('info'))}<span>Não reproduzimos as provas oficiais aqui porque elas contêm textos, imagens e gráficos de terceiros com direitos reservados. Também não reescrevemos questões oficiais “de memória”: tudo o que você resolve no nosso banco é autoral e identificado como tal.</span></p>
 
         ${registros.length ? html`
@@ -60,8 +62,10 @@ export default async function montar(alvo) {
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:1.4rem">Enem ${ano}</h3>${feitos ? html`<span class="etiqueta etiqueta-verde">${feitos}× registrada</span>` : ''}</div>
                 <p>${formato(ano).rotulo}</p>
                 ${temas.map((t) => html`<p><strong style="color:var(--texto)">Redação${temas.length > 1 ? ` (${t.aplicacao.toLowerCase()})` : ''}:</strong> ${t.titulo}</p>`)}
+                ${ACERVO[ano] ? html`<details class="cadernos"><summary>${ACERVO[ano].reduce((s2, g) => s2 + g.arquivos.length, 0)} arquivos oficiais (provas, gabaritos e versões acessíveis)</summary>
+                  <ul class="lista-cadernos">${ACERVO[ano].map((g) => html`<li><span>${g.aplicacao && !g.caderno.toLowerCase().includes(g.aplicacao.toLowerCase()) ? `${g.aplicacao} · ` : ''}${g.caderno}</span><span class="links-caderno">${g.arquivos.map((a) => html`<a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.rotulo}</a>`)}</span></li>`)}</ul></details>` : ''}
                 <div class="acoes" style="margin-top:auto">
-                  <a class="botao botao-pequeno" href="${FONTE_INEP.provas}" target="_blank" rel="noopener noreferrer">${bruto(icone('baixar'))}Prova e gabarito</a>
+                  <a class="botao botao-pequeno" href="${FONTE_INEP.provas}/${ano}" target="_blank" rel="noopener noreferrer">${bruto(icone('baixar'))}Página no Inep</a>
                   <button class="botao botao-pequeno botao-primario" data-acao="registrar" data-ano="${ano}">${bruto(icone('check'))}Registrar acertos</button>
                   <a class="botao botao-pequeno botao-fantasma" href="#/redacao/escrever?tema=${temas[0].id}">${bruto(icone('lapis'))}Treinar redação</a>
                 </div>

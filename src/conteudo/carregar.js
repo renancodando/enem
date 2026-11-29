@@ -26,15 +26,25 @@ export async function carregarAulasDoArquivo(arquivo) {
   return carregarModulo(modulosAulas, `./aulas/${arquivo}.js`);
 }
 
-export async function carregarQuestoes(disciplinas = INDICE.arquivosQuestoes) {
+const geradores = () => import('./geradores/index.js');
+
+// geradas só entram quando pedidas: busca global e páginas de aula ficam com as autorais escritas à mão
+export async function carregarQuestoes(disciplinas = INDICE.arquivosQuestoes, { geradas = false } = {}) {
   const listas = await Promise.all(disciplinas.filter((d) => INDICE.arquivosQuestoes.includes(d)).map((d) => carregarModulo(modulosQuestoes, `./questoes/${d}.js`)));
-  return listas.flat();
+  if (!geradas) return listas.flat();
+  const g = await geradores();
+  return [...listas.flat(), ...disciplinas.flatMap((d) => g.questoesGeradas(d))];
 }
 
 export async function carregarQuestoesPorId(ids) {
-  const prefixos = new Set(ids.map((id) => id.split('-')[0]));
+  const escritas = ids.filter((id) => !id.startsWith('g-'));
+  const prefixos = new Set(escritas.map((id) => id.split('-')[0]));
   const todas = await carregarQuestoes(INDICE.arquivosQuestoes.filter((d) => prefixos.has(PREFIXO_QUESTAO[d] ?? d)));
   const mapa = new Map(todas.map((q) => [q.id, q]));
+  if (escritas.length < ids.length) {
+    const g = await geradores();
+    for (const id of ids) if (id.startsWith('g-')) { const q = g.questaoGeradaPorId(id); if (q) mapa.set(id, q); }
+  }
   return ids.map((id) => mapa.get(id)).filter(Boolean);
 }
 

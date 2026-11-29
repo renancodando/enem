@@ -53,6 +53,7 @@ export default async function montar(alvo, { params, consulta }) {
   const topico = topicoPorId(aula.topico);
   const [progresso, mapa, questoesDisciplina] = await Promise.all([progressoAula(aula.id), mapaProgressoAulas(), carregarQuestoes([aula.disciplina])]);
   const questoes = questoesDisciplina.filter((q) => q.aula === aula.id);
+  const nGeradas = INDICE.geradasPorTopico?.[aula.topico] ?? 0;
   const prereqPendentes = (aula.prerequisitos ?? []).map(metaAula).filter((m) => m && !mapa.get(m.id)?.concluidaEm);
   const indiceAtual = INDICE.aulas.findIndex((a) => a.id === aula.id);
   const proxima = INDICE.aulas.slice(indiceAtual + 1).find((a) => a.disciplina === aula.disciplina) ?? null;
@@ -60,7 +61,7 @@ export default async function montar(alvo, { params, consulta }) {
 
   const secoesExtras = [
     aula.exercicios?.length && { id: 'exercicios', titulo: 'Exercícios guiados' },
-    questoes.length && { id: 'questoes', titulo: 'Questões no estilo ENEM' },
+    (questoes.length || nGeradas) && { id: 'questoes', titulo: 'Questões no estilo ENEM' },
     { id: 'resumo', titulo: 'Resumo e fórmulas' },
     aula.flashcards?.length && { id: 'flashcards', titulo: 'Flashcards' },
     { id: 'referencias', titulo: 'Referências e revisão' }
@@ -118,11 +119,12 @@ export default async function montar(alvo, { params, consulta }) {
               ${aula.exercicios.map(htmlExercicio)}
             </section>` : ''}
 
-          ${questoes.length ? html`
+          ${questoes.length || nGeradas ? html`
             <section class="secao-aula" id="questoes" data-indice="${aula.secoes.length + secoesExtras.findIndex((s) => s.id === 'questoes')}">
               <h2>Questões no estilo ENEM</h2>
-              <p class="secao-intro">Questões autorais, escritas para treinar exatamente o que esta aula ensinou. Cada resposta entra no seu histórico.</p>
-              <div class="lista-questoes-aula">${questoes.map((q, i) => htmlQuestao(q, { numero: i + 1 }))}</div>
+              ${questoes.length ? html`<p class="secao-intro">Questões autorais, escritas para treinar exatamente o que esta aula ensinou. Cada resposta entra no seu histórico.</p>` : ''}
+              ${questoes.length ? html`<div class="lista-questoes-aula">${questoes.map((q, i) => htmlQuestao(q, { numero: i + 1 }))}</div>` : ''}
+              ${nGeradas ? html`<p class="secao-intro"><a class="link-seta" href="#/questoes?topico=${aula.topico}&origem=geradas">Treinar com ${nGeradas.toLocaleString('pt-BR')} variações geradas deste assunto</a> — mesmos tipos de cálculo, com números e contextos diferentes.</p>` : ''}
             </section>` : ''}
 
           <section class="secao-aula" id="resumo" data-indice="${aula.secoes.length + secoesExtras.findIndex((s) => s.id === 'resumo')}">

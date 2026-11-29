@@ -53,29 +53,43 @@ export async function validarConteudo() {
 
   const idsQuestoes = new Set();
   const enunciados = new Map();
+  const validarQuestao = (q) => {
+    const onde = `questão ${q.id}`;
+    if (idsQuestoes.has(q.id)) erros.push(`${onde}: id duplicado`);
+    idsQuestoes.add(q.id);
+    if (!q.autoral) erros.push(`${onde}: toda questão do banco deve ser marcada como autoral`);
+    if (!DISCIPLINAS[q.disciplina] || DISCIPLINAS[q.disciplina].area !== q.area) erros.push(`${onde}: área/disciplina inconsistentes`);
+    if (topicos.get(q.topico) !== q.disciplina) erros.push(`${onde}: tópico ${q.topico} não pertence a ${q.disciplina}`);
+    if (q.habilidade && !habilidades.has(q.habilidade)) erros.push(`${onde}: habilidade inexistente ${q.habilidade}`);
+    if (q.habilidade && q.habilidade.split('-')[0] !== AREAS.find((x) => x.id === q.area)?.sigla) erros.push(`${onde}: habilidade de outra área`);
+    if (![1, 2, 3].includes(q.dificuldade)) erros.push(`${onde}: dificuldade inválida`);
+    if (q.alternativas?.length !== 5) erros.push(`${onde}: precisa de 5 alternativas`);
+    if (new Set(q.alternativas).size !== q.alternativas?.length) erros.push(`${onde}: alternativas repetidas`);
+    if (!(q.correta >= 0 && q.correta < 5)) erros.push(`${onde}: gabarito fora do intervalo`);
+    if (!q.enunciado?.trim() || !q.resolucao?.trim()) erros.push(`${onde}: enunciado ou resolução vazios`);
+    if (q.porQue?.length !== 5 || q.porQue.some((t) => !t?.trim())) erros.push(`${onde}: falta explicação por alternativa`);
+    if (q.aula && !idsAulas.has(q.aula)) erros.push(`${onde}: aula vinculada inexistente ${q.aula}`);
+    if (/NaN|undefined|Infinity|\[object/.test(`${q.enunciado} ${q.resolucao} ${q.alternativas?.join(' ')}`)) erros.push(`${onde}: valor numérico quebrado no texto`);
+    const chave = q.enunciado?.replace(/\s+/g, ' ').trim();
+    if (enunciados.has(chave)) erros.push(`${onde}: enunciado repetido de ${enunciados.get(chave)}`);
+    enunciados.set(chave, q.id);
+  };
   let totalQuestoes = 0;
-  for (const arq of await listar('questoes')) {
-    for (const q of (await importar(arq)).default) {
-      totalQuestoes++;
-      const onde = `questão ${q.id}`;
-      if (idsQuestoes.has(q.id)) erros.push(`${onde}: id duplicado`);
-      idsQuestoes.add(q.id);
-      if (!q.autoral) erros.push(`${onde}: toda questão do banco deve ser marcada como autoral`);
-      if (!DISCIPLINAS[q.disciplina] || DISCIPLINAS[q.disciplina].area !== q.area) erros.push(`${onde}: área/disciplina inconsistentes`);
-      if (topicos.get(q.topico) !== q.disciplina) erros.push(`${onde}: tópico ${q.topico} não pertence a ${q.disciplina}`);
-      if (q.habilidade && !habilidades.has(q.habilidade)) erros.push(`${onde}: habilidade inexistente ${q.habilidade}`);
-      if (q.habilidade && q.habilidade.split('-')[0] !== AREAS.find((x) => x.id === q.area)?.sigla) erros.push(`${onde}: habilidade de outra área`);
-      if (![1, 2, 3].includes(q.dificuldade)) erros.push(`${onde}: dificuldade inválida`);
-      if (q.alternativas?.length !== 5) erros.push(`${onde}: precisa de 5 alternativas`);
-      if (new Set(q.alternativas).size !== q.alternativas?.length) erros.push(`${onde}: alternativas repetidas`);
-      if (!(q.correta >= 0 && q.correta < 5)) erros.push(`${onde}: gabarito fora do intervalo`);
-      if (!q.enunciado?.trim() || !q.resolucao?.trim()) erros.push(`${onde}: enunciado ou resolução vazios`);
-      if (q.porQue?.length !== 5 || q.porQue.some((t) => !t?.trim())) erros.push(`${onde}: falta explicação por alternativa`);
-      if (q.aula && !idsAulas.has(q.aula)) erros.push(`${onde}: aula vinculada inexistente ${q.aula}`);
-      const chave = q.enunciado?.replace(/\s+/g, ' ').trim().slice(0, 140);
-      if (enunciados.has(chave)) erros.push(`${onde}: enunciado repetido de ${enunciados.get(chave)}`);
-      enunciados.set(chave, q.id);
+  for (const arq of await listar('questoes')) for (const q of (await importar(arq)).default) { totalQuestoes++; validarQuestao(q); }
+
+  // geradas: mesmas regras, mais a checagem de quantas precisaram de distrator de reserva (sinal de modelo fraco)
+  const { MODELOS, variacoesDoModelo } = await importar(path.join(pasta('geradores'), 'index.js'));
+  let totalGeradas = 0;
+  for (const m of MODELOS) {
+    const vs = variacoesDoModelo(m);
+    totalGeradas += vs.length;
+    if (vs.length < 5) avisos.push(`modelo ${m.id}: só ${vs.length} variações distintas`);
+    let reserva = 0;
+    for (const q of vs) {
+      validarQuestao(q);
+      if (q.porQue.some((t) => t.startsWith('Não corresponde'))) reserva++;
     }
+    if (reserva / vs.length > 0.4) avisos.push(`modelo ${m.id}: ${reserva} de ${vs.length} variações usam distrator de reserva`);
   }
 
   for (const arq of await listar('mapas')) {
@@ -105,7 +119,7 @@ export async function validarConteudo() {
   const urls = [...new Set(aulas.flatMap((a) => (a.referencias ?? []).map((r) => r.url).filter(Boolean)))];
   for (const u of urls) if (!/^https?:\/\//.test(u)) erros.push(`referência com URL inválida: ${u}`);
 
-  return { erros, avisos, totais: { aulas: aulas.length, questoes: totalQuestoes, temas: TEMAS.length, baralhos: baralhos.length } };
+  return { erros, avisos, totais: { aulas: aulas.length, questoes: totalQuestoes, questoesGeradas: totalGeradas, modelos: MODELOS.length, temas: TEMAS.length, baralhos: baralhos.length } };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

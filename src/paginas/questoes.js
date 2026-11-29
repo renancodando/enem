@@ -14,11 +14,13 @@ import { htmlQuestao, montarQuestao } from '../componentes/questao.js';
 import { criarListaVirtual } from '../componentes/lista-virtual.js';
 
 const STATUS = [['', 'Todas'], ['pendente', 'Pendentes'], ['acertada', 'Acertadas'], ['errada', 'Erradas'], ['favorita', 'Favoritas']];
+const ORIGENS = [['', 'Todas'], ['escritas', 'Escritas à mão'], ['geradas', 'Geradas por modelo']];
+const contar = (mapaA, mapaB, chave, origem) => (origem !== 'geradas' ? mapaA[chave] ?? 0 : 0) + (origem !== 'escritas' ? mapaB[chave] ?? 0 : 0);
 
 export default async function montar(alvo, { params, consulta }) {
   const filtros = {
     area: consulta.get('area') ?? '', disciplina: consulta.get('disciplina') ?? '', topico: consulta.get('topico') ?? '',
-    dificuldade: consulta.get('dificuldade') ?? '', habilidade: consulta.get('habilidade') ?? '', status: consulta.get('status') ?? '', busca: '', ordem: 'padrao'
+    dificuldade: consulta.get('dificuldade') ?? '', habilidade: consulta.get('habilidade') ?? '', status: consulta.get('status') ?? '', origem: consulta.get('origem') ?? '', busca: '', ordem: 'padrao'
   };
   if (filtros.topico && !filtros.disciplina) filtros.disciplina = topicoPorId(filtros.topico)?.disciplina ?? '';
   if (filtros.disciplina && !filtros.area) filtros.area = DISCIPLINAS[filtros.disciplina]?.area ?? '';
@@ -29,7 +31,7 @@ export default async function montar(alvo, { params, consulta }) {
         <div>
           <p class="sobretitulo">Banco de questões</p>
           <h1>Questões <em>comentadas</em></h1>
-          <p>Todas as questões deste banco são <strong>autorais e inéditas</strong>, escritas no estilo do Enem e identificadas como tal. Provas oficiais ficam em <a class="link-seta" href="#/provas">Provas Anteriores</a>, direto do acervo do Inep.</p>
+          <p>Nenhuma questão deste banco é do Inep. São <strong>${INDICE.totais.questoes} escritas à mão</strong> e <strong>${INDICE.totais.questoesGeradas.toLocaleString('pt-BR')} variações geradas</strong> por ${INDICE.totais.modelosQuestoes} modelos autorais (os números e o contexto mudam; gabarito, resolução e o porquê de cada erro são calculados). Provas oficiais ficam em <a class="link-seta" href="#/provas">Provas Anteriores</a>, direto do acervo do Inep.</p>
         </div>
         <button class="botao botao-primario" type="button" data-bateria>${bruto(icone('play'))}Resolver em sequência</button>
       </header>
@@ -39,6 +41,7 @@ export default async function montar(alvo, { params, consulta }) {
         <label class="campo"><span>Disciplina</span><select class="selecao" data-filtro="disciplina"></select></label>
         <label class="campo"><span>Assunto</span><select class="selecao" data-filtro="topico"></select></label>
         <label class="campo"><span>Dificuldade</span><select class="selecao" data-filtro="dificuldade"><option value="">Todas</option>${Object.entries(DIFICULDADES).map(([k, v]) => html`<option value="${k}">${v}</option>`)}</select></label>
+        <label class="campo"><span>Origem</span><select class="selecao" data-filtro="origem">${ORIGENS.map(([v, r]) => html`<option value="${v}" ${v === filtros.origem ? 'selected' : ''}>${r}</option>`)}</select></label>
         <label class="campo"><span>Situação</span><select class="selecao" data-filtro="status">${STATUS.map(([v, r]) => html`<option value="${v}">${r}</option>`)}</select></label>
         <label class="campo"><span>Ordem</span><select class="selecao" data-filtro="ordem"><option value="padrao">Padrão</option><option value="aleatoria">Aleatória</option></select></label>
       </div>
@@ -96,12 +99,12 @@ export default async function montar(alvo, { params, consulta }) {
 
   function preencherSelecoes() {
     const sd = $('[data-filtro="disciplina"]', alvo);
-    const disc = Object.entries(DISCIPLINAS).filter(([id, d]) => (!filtros.area || d.area === filtros.area) && INDICE.questoesPorDisciplina[id]);
-    sd.innerHTML = html`<option value="">Todas</option>${disc.map(([id, d]) => html`<option value="${id}" ${id === filtros.disciplina ? 'selected' : ''}>${d.nome} (${INDICE.questoesPorDisciplina[id]})</option>`)}`;
+    const disc = Object.entries(DISCIPLINAS).filter(([id, d]) => (!filtros.area || d.area === filtros.area) && contar(INDICE.questoesPorDisciplina, INDICE.geradasPorDisciplina, id, filtros.origem));
+    sd.innerHTML = html`<option value="">Todas</option>${disc.map(([id, d]) => html`<option value="${id}" ${id === filtros.disciplina ? 'selected' : ''}>${d.nome} (${contar(INDICE.questoesPorDisciplina, INDICE.geradasPorDisciplina, id, filtros.origem).toLocaleString('pt-BR')})</option>`)}`;
     const st = $('[data-filtro="topico"]', alvo);
     const fontes = filtros.disciplina ? [filtros.disciplina] : disc.map(([id]) => id);
-    const tops = fontes.flatMap((d) => TOPICOS[d] ?? []).filter((t) => INDICE.questoesPorTopico[t.id]);
-    st.innerHTML = html`<option value="">Todos</option>${tops.map((t) => html`<option value="${t.id}" ${t.id === filtros.topico ? 'selected' : ''}>${t.nome} (${INDICE.questoesPorTopico[t.id]})</option>`)}`;
+    const tops = fontes.flatMap((d) => TOPICOS[d] ?? []).filter((t) => contar(INDICE.questoesPorTopico, INDICE.geradasPorTopico, t.id, filtros.origem));
+    st.innerHTML = html`<option value="">Todos</option>${tops.map((t) => html`<option value="${t.id}" ${t.id === filtros.topico ? 'selected' : ''}>${t.nome} (${contar(INDICE.questoesPorTopico, INDICE.geradasPorTopico, t.id, filtros.origem).toLocaleString('pt-BR')})</option>`)}`;
     for (const k of ['area', 'dificuldade', 'status', 'ordem']) $(`[data-filtro="${k}"]`, alvo).value = filtros[k];
   }
 
@@ -111,6 +114,7 @@ export default async function montar(alvo, { params, consulta }) {
       if (filtros.area && q.area !== filtros.area) return false;
       if (filtros.disciplina && q.disciplina !== filtros.disciplina) return false;
       if (filtros.topico && q.topico !== filtros.topico) return false;
+      if (filtros.origem && (filtros.origem === 'geradas') !== !!q.gerada) return false;
       if (filtros.dificuldade && String(q.dificuldade) !== filtros.dificuldade) return false;
       if (filtros.habilidade && q.habilidade !== filtros.habilidade) return false;
       const st = estados.get(q.id);
@@ -168,12 +172,13 @@ export default async function montar(alvo, { params, consulta }) {
     filtros[c.dataset.filtro] = c.value;
     if (c.dataset.filtro === 'area') { filtros.disciplina = ''; filtros.topico = ''; preencherSelecoes(); }
     if (c.dataset.filtro === 'disciplina') { filtros.topico = ''; preencherSelecoes(); }
+    if (c.dataset.filtro === 'origem') preencherSelecoes();
     if (c.dataset.filtro === 'busca') aoFiltrar(); else filtrar();
   };
   alvo.addEventListener('input', aoMudar);
 
   preencherSelecoes();
-  [todas, estados] = await Promise.all([carregarQuestoes(), estadoDasQuestoes()]);
+  [todas, estados] = await Promise.all([carregarQuestoes(undefined, { geradas: true }), estadoDasQuestoes()]);
   for (const q of todas) {
     const puro = textoPuro(q.enunciado);
     q._trecho = puro.slice(0, 90);

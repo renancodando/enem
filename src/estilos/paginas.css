@@ -118,3 +118,10 @@ a.linha-item:hover { border-color: var(--borda-forte); background: rgba(47, 211,
 .controles-mapa { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; }
 .controles-mapa .botao { background: rgba(3, 18, 17, .9); }
 .mapa-lista ul { padding-left: 1.2em; list-style: circle; margin-top: 4px; display: grid; gap: 4px; }
+
+/* acervo oficial de provas */
+.cadernos summary { cursor: pointer; font-size: .86rem; color: var(--ciano-claro); padding: 4px 0; }
+.lista-cadernos { display: grid; gap: 6px; margin-top: 8px; max-height: 320px; overflow: auto; padding-right: 4px; }
+.lista-cadernos li { display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px; background: rgba(3, 18, 17, .6); font-size: .8rem; color: var(--texto-2); }
+.links-caderno { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.links-caderno a { color: var(--ciano-claro); text-decoration: underline; text-underline-offset: 2px; }

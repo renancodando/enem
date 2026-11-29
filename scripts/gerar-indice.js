@@ -52,6 +52,17 @@ export async function gerarIndice() {
     }
   }
 
+  const { MODELOS, variacoesDoModelo } = await import(pathToFileURL(path.join(pastaConteudo, 'geradores/index.js')).href + `?t=${Date.now()}`);
+  const geradasPorDisciplina = {};
+  const geradasPorTopico = {};
+  let totalGeradas = 0;
+  for (const m of MODELOS) {
+    const n = variacoesDoModelo(m).length;
+    totalGeradas += n;
+    geradasPorDisciplina[m.disciplina] = (geradasPorDisciplina[m.disciplina] ?? 0) + n;
+    geradasPorTopico[m.topico] = (geradasPorTopico[m.topico] ?? 0) + n;
+  }
+
   let totalCartoes = cartoesAvulsos.reduce((s, b) => s + (b.cartoes?.length ?? 0), 0);
   const aulas = [];
   for (const { nome, dados } of pacotesAulas) {
@@ -75,6 +86,8 @@ export async function gerarIndice() {
     totais: {
       aulas: aulas.length,
       questoes: totalQuestoes,
+      questoesGeradas: totalGeradas,
+      modelosQuestoes: MODELOS.length,
       temasRedacao: temas.length,
       mapas: mapas.length,
       flashcards: totalCartoes,
@@ -85,6 +98,8 @@ export async function gerarIndice() {
     questoesPorDisciplina,
     questoesPorTopico,
     questoesPorArea,
+    geradasPorDisciplina,
+    geradasPorTopico,
     arquivosQuestoes: pacotesQuestoes.map((p) => p.nome)
   };
   const corpo = JSON.stringify(indice);

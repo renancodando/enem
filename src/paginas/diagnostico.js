@@ -4,10 +4,9 @@ import '../estilos/leitor.css';
 import { html, bruto, $, delegar } from '../nucleo/html.js';
 import { icone } from '../nucleo/icones.js';
 import { avisar } from '../nucleo/interface.js';
-import { embaralhar } from '../nucleo/util.js';
 import { AREAS } from '../conteudo/catalogo.js';
 import { obterPerfil, atualizarPerfil } from '../servicos/perfil.js';
-import { questoesParaFiltro } from '../servicos/simulados.js';
+import { questoesParaFiltro, escolherQuestoes } from '../servicos/simulados.js';
 import { registrarTentativa } from '../servicos/questoes.js';
 import { regenerarPlano } from '../servicos/plano.js';
 import { htmlQuestao } from '../componentes/questao.js';
@@ -21,7 +20,7 @@ export default async function montar(alvo) {
   for (const a of areasProva) {
     const banco = await questoesParaFiltro({ area: a.id });
     const faceis = banco.filter((q) => q.dificuldade <= 2);
-    questoes.push(...embaralhar(faceis.length >= POR_AREA ? faceis : banco).slice(0, POR_AREA));
+    questoes.push(...escolherQuestoes(faceis.length >= POR_AREA ? faceis : banco, POR_AREA));
   }
   let etapa = 0;
   const respostas = {};
