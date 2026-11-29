@@ -28,24 +28,43 @@ export async function carregarAulasDoArquivo(arquivo) {
 
 const geradores = () => import('./geradores/index.js');
 
+// disciplinas com algum conteúdo de questão: arquivo escrito ou aulas (que viram questões de fixação)
+export const disciplinasComQuestoes = () => [...new Set([...INDICE.arquivosQuestoes, ...INDICE.aulas.map((a) => a.disciplina)])];
+
+// carrega a área inteira: disciplinas pequenas pegam distratores emprestados da área, e o resultado precisa ser o mesmo
+// venha a chamada de uma disciplina só ou do banco inteiro
+async function questoesDosCartoes(disciplinas) {
+  const areas = new Set(INDICE.aulas.filter((a) => disciplinas.includes(a.disciplina)).map((a) => a.area));
+  const arquivos = [...new Set(INDICE.aulas.filter((a) => areas.has(a.area)).map((a) => a.arquivo))];
+  const aulas = (await Promise.all(arquivos.map((arq) => carregarModulo(modulosAulas, `./aulas/${arq}.js`)))).flat().filter((a) => areas.has(a.area));
+  const { questoesDeCartoes } = await import('./geradores/cartoes.js');
+  return questoesDeCartoes(aulas).filter((q) => disciplinas.includes(q.disciplina));
+}
+
 // geradas só entram quando pedidas: busca global e páginas de aula ficam com as autorais escritas à mão
-export async function carregarQuestoes(disciplinas = INDICE.arquivosQuestoes, { geradas = false } = {}) {
-  const listas = await Promise.all(disciplinas.filter((d) => INDICE.arquivosQuestoes.includes(d)).map((d) => carregarModulo(modulosQuestoes, `./questoes/${d}.js`)));
+export async function carregarQuestoes(disciplinas, { geradas = false } = {}) {
+  const alvo = disciplinas ?? (geradas ? disciplinasComQuestoes() : INDICE.arquivosQuestoes);
+  const listas = await Promise.all(alvo.filter((d) => INDICE.arquivosQuestoes.includes(d)).map((d) => carregarModulo(modulosQuestoes, `./questoes/${d}.js`)));
   if (!geradas) return listas.flat();
   const g = await geradores();
   const extras = [];
-  for (const d of disciplinas) extras.push(...(await g.questoesGeradasSemTravar(d)));
-  return [...listas.flat(), ...extras];
+  for (const d of alvo) extras.push(...(await g.questoesGeradasSemTravar(d)));
+  return [...listas.flat(), ...extras, ...(await questoesDosCartoes(alvo))];
 }
 
 export async function carregarQuestoesPorId(ids) {
-  const escritas = ids.filter((id) => !id.startsWith('g-'));
+  const escritas = ids.filter((id) => !/^[gc]-/.test(id));
   const prefixos = new Set(escritas.map((id) => id.split('-')[0]));
   const todas = await carregarQuestoes(INDICE.arquivosQuestoes.filter((d) => prefixos.has(PREFIXO_QUESTAO[d] ?? d)));
   const mapa = new Map(todas.map((q) => [q.id, q]));
-  if (escritas.length < ids.length) {
+  if (ids.some((id) => id.startsWith('g-'))) {
     const g = await geradores();
     for (const id of ids) if (id.startsWith('g-')) { const q = g.questaoGeradaPorId(id); if (q) mapa.set(id, q); }
+  }
+  const deCartao = ids.filter((id) => id.startsWith('c-'));
+  if (deCartao.length) {
+    const discs = [...new Set(deCartao.map((id) => metaAula(id.replace(/^c-/, '').replace(/-\d+$/, ''))?.disciplina).filter(Boolean))];
+    for (const q of await questoesDosCartoes(discs)) mapa.set(q.id, q);
   }
   return ids.map((id) => mapa.get(id)).filter(Boolean);
 }

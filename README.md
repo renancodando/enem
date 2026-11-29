@@ -11,7 +11,8 @@ Plataforma educacional **100% gratuita**, sem cadastro, sem anúncios e sem serv
 | **Início** | Painel com meta, números reais do acervo, áreas, plano dos próximos dias, progresso por área e acesso rápido |
 | **Trilhas** | Matriz de Referência do Enem por área → disciplina → objetos de conhecimento (≈ 160), com domínio por tópico e habilidades |
 | **Aulas** | Leitor com sumário, barra de leitura, modo leitura, tema papel, tamanho de fonte, anotações, exemplos resolvidos passo a passo, laboratórios embutidos, exercícios guiados com dicas, questões, resumo, fórmulas, flashcards e referências |
-| **Questões** | Banco com filtros (área, disciplina, assunto, dificuldade, situação), busca, lista virtualizada, eliminação de alternativas, resolução comentada por alternativa, favoritas e anotações |
+| **Questões** | Banco com filtros (área, disciplina, assunto, dificuldade, origem, situação), busca, lista virtualizada, eliminação de alternativas, resolução comentada por alternativa, favoritas e anotações |
+| **Listas de exercícios** | Uma lista por assunto e nível (fácil, média, difícil, mista), corrigida como simulado, com histórico e caderno de erros |
 | **Simulados** | 1º e 2º dia no formato oficial, por área, disciplina, assunto, dificuldade, competência ou personalizado; cronômetro, folha de respostas, marcação para revisão, salvamento automático, retomada, correção detalhada, pontos fracos e histórico comparativo |
 | **Redação** | Temas oficiais 1998–2026 e autorais com textos motivadores, editor em folha de 30 linhas com salvamento automático, análise automática *só do que é verificável* (com limitações declaradas), autoavaliação pelas 5 competências, repertório por eixo, modelos comentados e exercícios |
 | **Provas anteriores** | Todas as edições com link para o acervo oficial do Inep e registro dos seus acertos por área |
@@ -28,25 +29,31 @@ O tempo só conta com a aba **visível**, a janela **em foco** e **atividade rec
 
 ## Conteúdo publicado (contagem real, gerada no build)
 
-| Item | Quantidade |
-|---|---|
-| Aulas aprofundadas | 44 |
-| Questões autorais comentadas | 96 |
-| Flashcards | 297 |
-| Mapas mentais | 18 |
-| Temas de redação | 50 (30 oficiais + 20 autorais) |
-| Laboratórios | 16 |
-| Objetos de conhecimento mapeados | ≈ 160 |
+| Item | Quantidade | Como é feito |
+|---|---|---|
+| Aulas | 168 | uma por objeto de conhecimento da matriz (todos cobertos), escritas à mão |
+| Questões escritas à mão | 96 | autorais, com resolução e explicação de cada alternativa |
+| Questões geradas por modelo | 11.118 | 92 modelos paramétricos: números e contexto variam; gabarito, resolução e o porquê de cada erro são calculados |
+| Questões de fixação | 570 | montadas a partir dos cartões das aulas (distratores = respostas de outros cartões da mesma disciplina) |
+| Listas de exercícios | 241 | uma por assunto e nível, só quando há ao menos 3 questões daquele nível |
+| Flashcards | 1.417 | cartões das aulas + fórmulas das aulas + baralhos derivados (tabela periódica, glossário, linha do tempo, formulário, repertório, temas oficiais, UFs) |
+| Mapas mentais | 184 | 18 desenhados à mão + 150 montados das aulas + 16 mapas-índice por disciplina |
+| Temas de redação | 210 | 30 oficiais do Enem + 180 autorais com textos motivadores |
+| Laboratórios e simuladores | 50 | canvas acessível com controles, leituras ao vivo e descrição alternativa |
+| Acervo oficial do Inep | 924 links | provas, gabaritos e versões acessíveis de 1998 a 2026, coletados das páginas do Inep |
+
+Os números saem de `npm run indice` e `npm run validar`, nunca digitados à mão.
 
 **Transparência:**
-- Todas as questões do banco são **autorais e inéditas**, identificadas como tal. Não há questões oficiais reescritas de memória nem gabaritos atribuídos ao Inep. As provas oficiais são acessadas no acervo do Inep (contêm material de terceiros com direitos reservados).
+- Nenhuma questão do banco é do Inep. Cada questão mostra a origem: **Autoral inédita** (escrita à mão), **Gerada por modelo** ou **Fixação · cartões da aula**. Não há questões oficiais reescritas de memória nem gabaritos atribuídos ao Inep. As provas oficiais são acessadas no acervo do Inep (contêm material de terceiros com direitos reservados).
+- Questões geradas são variações do mesmo raciocínio com outros números e contextos — úteis para treino, mas não equivalem a 11 mil questões escritas uma a uma. Simulados e listas priorizam as escritas à mão e usam no máximo uma variação por modelo.
+- O validador gera todas as variações e confere 5 alternativas distintas, gabarito único e ausência de valores quebrados; modelos em que muitas variações precisam de distrator de reserva aparecem como aviso.
 - Toda aula exibe o selo **“Revisão técnica pendente”** até ser revisada por especialista da disciplina.
 - A transcrição da Matriz de Referência está marcada como aguardando conferência integral com o PDF oficial.
 - Não existe “nota TRI” nos simulados: as questões autorais não têm parâmetros calibrados, e a página explica por quê.
 - A análise de redação não atribui nota e lista o que não consegue avaliar.
-- Tópicos da matriz ainda sem aula aparecem nas trilhas como “Aula em produção”.
 
-As metas de longo prazo (1.000+ aulas, 10.000+ questões, 5.000+ flashcards…) dependem de expansão contínua do conteúdo; a arquitetura já está preparada para isso (conteúdo por disciplina carregado sob demanda, índice gerado no build, lista virtualizada, busca em worker).
+Metas ainda não atingidas, ditas com clareza: 1.000+ aulas (há 168, uma por tópico da matriz), 5.000+ flashcards (há 1.417) e 500+ mapas (há 184). Chegar lá com conteúdo de verdade, e não repetido, exige continuar escrevendo; a arquitetura já aguenta (conteúdo por disciplina carregado sob demanda, índice gerado no build, lista virtualizada, geração fatiada sem travar a tela, busca em worker).
 
 ## Métricas medidas
 
@@ -68,10 +75,12 @@ Medição real com `npm run build && npm run medir` (Lighthouse 12.6.1, Chromium
 
 ```bash
 npm run validar   # valida estrutura de aulas, gabaritos, vínculos, habilidades e referências
-npm test          # 49 testes unitários (parser matemático, SM-2, planejador, redação, IndexedDB, backup…)
+npm test          # 54 testes unitários (parser matemático, SM-2, planejador, redação, IndexedDB, backup, geradores…)
 npm run build
-npm run e2e       # fluxos reais no navegador + 20 rotas × 13 telas (320 px a 4K, retrato e paisagem) + axe-core WCAG 2.2 AA
+npm run e2e       # 13 fluxos reais no navegador + 24 rotas × 13 telas (320 px a 4K, retrato e paisagem) + axe-core WCAG 2.2 AA
 npm run medir     # Lighthouse + latência de interação
+node scripts/verificar-labs.js  # abre os 50 laboratórios e testa os controles nos limites
+node scripts/medir-banco.js     # tempo até o banco de 11 mil questões ficar pronto (CPU 4× mais lenta)
 ```
 
 ## Como rodar

@@ -1,6 +1,7 @@
 import { obter, salvar, todos, remover, salvarVarios } from '../nucleo/banco.js';
 import { hoje, idAleatorio, embaralhar } from '../nucleo/util.js';
-import { carregarQuestoes, carregarQuestoesPorId } from '../conteudo/carregar.js';
+import { carregarQuestoes, carregarQuestoesPorId, disciplinasComQuestoes } from '../conteudo/carregar.js';
+import { topicoPorId } from '../conteudo/topicos.js';
 import { INDICE } from '../conteudo/indice.gerado.js';
 import { AREAS, nomeDisciplina } from '../conteudo/catalogo.js';
 import { registrarAcao, XP } from './registro.js';
@@ -25,9 +26,10 @@ export function escolherQuestoes(banco, quantidade) {
 }
 
 export async function questoesParaFiltro(filtro = {}) {
-  const arquivos = filtro.disciplina ? [filtro.disciplina] : filtro.area
-    ? INDICE.arquivosQuestoes.filter((d) => AREAS.find((a) => a.id === filtro.area)?.disciplinas.includes(d))
-    : INDICE.arquivosQuestoes;
+  const todas = filtro.origem === 'escritas' ? INDICE.arquivosQuestoes : disciplinasComQuestoes();
+  const arquivos = filtro.disciplina ? [filtro.disciplina] : filtro.topico ? [topicoPorId(filtro.topico)?.disciplina].filter(Boolean) : filtro.area
+    ? todas.filter((d) => AREAS.find((a) => a.id === filtro.area)?.disciplinas.includes(d))
+    : todas;
   const lista = await carregarQuestoes(arquivos, { geradas: filtro.origem !== 'escritas' });
   return lista.filter((q) =>
     (!filtro.area || q.area === filtro.area) &&
@@ -134,6 +136,6 @@ export function calcularResultado(questoes, simulado, tentativas) {
   };
 }
 
-export const rotuloTipo = (s) => ({ dia1: '1º dia', dia2: '2º dia', area: 'Área', disciplina: 'Disciplina', topico: 'Assunto', dificuldade: 'Dificuldade', competencia: 'Competência', personalizado: 'Personalizado' }[s.tipo] ?? s.tipo);
+export const rotuloTipo = (s) => ({ dia1: '1º dia', dia2: '2º dia', area: 'Área', disciplina: 'Disciplina', topico: 'Assunto', dificuldade: 'Dificuldade', competencia: 'Competência', personalizado: 'Personalizado', lista: 'Lista de exercícios' }[s.tipo] ?? s.tipo);
 export const descricaoFiltro = (f) => [f.area, f.disciplina && nomeDisciplina(f.disciplina), f.topico, f.dificuldade && `dificuldade ${f.dificuldade}`, f.competencia].filter(Boolean).join(' · ');
 // RNCWEB

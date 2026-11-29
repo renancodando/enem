@@ -95,6 +95,17 @@ await testar('Simulado: responder, sair, retomar e finalizar com correção', as
   afirmar(await pagina.locator('.kpi').first().textContent().then((t) => t.includes('/5')), 'resultado sem acertos/5');
 });
 
+await testar('Listas: uma lista de assunto abre um simulado só com questões daquele assunto', async () => {
+  await ir('listas', 600);
+  const botao = pagina.locator('[data-acao="lista"][data-topico="hi-guerra-fria"]').first();
+  await botao.click();
+  await pagina.waitForSelector('.barra-simulado');
+  const etiquetas = await pagina.locator('.questao-meta').first().textContent();
+  afirmar(/Guerra Fria/.test(etiquetas), `questão fora do assunto: ${etiquetas}`);
+  await pagina.locator('[data-acao="sair"]').click();
+  await pagina.waitForTimeout(500);
+});
+
 await testar('Redação: rascunho salvo automaticamente sobrevive a recarregar', async () => {
   await ir('redacao/escrever?tema=au-evasao', 900);
   const texto = 'A evasão escolar no ensino médio é um desafio persistente no Brasil, que exige políticas públicas consistentes.';
@@ -122,7 +133,7 @@ await testar('Backup exporta todo o histórico em JSON válido', async () => {
   const [download] = await Promise.all([pagina.waitForEvent('download'), pagina.locator('[data-acao="exportar"]').click()]);
   const json = JSON.parse(await readFile(await download.path(), 'utf8'));
   afirmar(json.formato === 'enem-uniao-backup', 'formato errado');
-  afirmar(json.dados.tentativas.length >= 2 && json.dados.simulados.length === 1, 'backup incompleto');
+  afirmar(json.dados.tentativas.length >= 2 && json.dados.simulados.length === 2, 'backup incompleto');
 });
 
 await testar('Busca global (Ctrl+K) encontra aulas pelo worker', async () => {
@@ -145,7 +156,7 @@ await testar('Nenhum erro de JavaScript durante os fluxos', async () => {
   afirmar(!errosConsole.length, errosConsole.join(' | '));
 });
 
-const ROTAS = ['', 'trilhas', 'trilhas/natureza', 'aulas', 'aula/fi-eletrodinamica', 'questoes', 'simulados', 'redacao', 'redacao/escrever', 'provas', 'plano', 'revisao', 'jornada', 'flashcards', 'mapas/mapa-ecologia', 'erros', 'materiais/tabela-periodica', 'materiais/calculadora', 'laboratorios/circuito', 'configuracoes'];
+const ROTAS = ['', 'trilhas', 'trilhas/natureza', 'aulas', 'aula/fi-eletrodinamica', 'questoes', 'simulados', 'redacao', 'redacao/escrever', 'provas', 'plano', 'revisao', 'jornada', 'flashcards', 'mapas/mapa-ecologia', 'mapas/mapa-aula-fi-optica', 'listas', 'laboratorios/refracao', 'aula/hi-guerra-fria', 'erros', 'materiais/tabela-periodica', 'materiais/calculadora', 'laboratorios/circuito', 'configuracoes'];
 const TELAS = [[320, 568], [360, 740], [375, 812], [414, 896], [568, 320], [812, 375], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440], [3840, 2160]];
 
 await testar(`Responsividade: ${ROTAS.length} rotas × ${TELAS.length} telas sem vazamento horizontal`, async () => {

@@ -41,6 +41,8 @@ export async function gerarIndice() {
   const questoesPorDisciplina = {};
   const questoesPorArea = {};
   const questoesPorAula = {};
+  const niveisPorTopico = {};
+  const somarNivel = (topico, dif, n = 1) => { (niveisPorTopico[topico] ??= [0, 0, 0])[dif - 1] += n; };
   let totalQuestoes = 0;
   for (const { nome, dados } of pacotesQuestoes) {
     questoesPorDisciplina[nome] = dados.length;
@@ -49,6 +51,7 @@ export async function gerarIndice() {
       questoesPorTopico[q.topico] = (questoesPorTopico[q.topico] ?? 0) + 1;
       questoesPorArea[q.area] = (questoesPorArea[q.area] ?? 0) + 1;
       if (q.aula) questoesPorAula[q.aula] = (questoesPorAula[q.aula] ?? 0) + 1;
+      somarNivel(q.topico, q.dificuldade);
     }
   }
 
@@ -61,6 +64,15 @@ export async function gerarIndice() {
     totalGeradas += n;
     geradasPorDisciplina[m.disciplina] = (geradasPorDisciplina[m.disciplina] ?? 0) + n;
     geradasPorTopico[m.topico] = (geradasPorTopico[m.topico] ?? 0) + n;
+    somarNivel(m.topico, m.dificuldade, n);
+  }
+
+  const { questoesDeCartoes } = await import(pathToFileURL(path.join(pastaConteudo, 'geradores/cartoes.js')).href + `?t=${Date.now()}`);
+  const deCartoes = questoesDeCartoes(pacotesAulas.flatMap((p) => p.dados));
+  for (const q of deCartoes) {
+    geradasPorDisciplina[q.disciplina] = (geradasPorDisciplina[q.disciplina] ?? 0) + 1;
+    geradasPorTopico[q.topico] = (geradasPorTopico[q.topico] ?? 0) + 1;
+    somarNivel(q.topico, q.dificuldade);
   }
 
   let totalCartoes = cartoesAvulsos.reduce((s, b) => s + (b.cartoes?.length ?? 0), 0);
@@ -90,6 +102,7 @@ export async function gerarIndice() {
       aulas: aulas.length,
       questoes: totalQuestoes,
       questoesGeradas: totalGeradas,
+      questoesCartoes: deCartoes.length,
       modelosQuestoes: MODELOS.length,
       temasRedacao: temas.length,
       mapas: mapas.length,
@@ -103,6 +116,7 @@ export async function gerarIndice() {
     questoesPorArea,
     geradasPorDisciplina,
     geradasPorTopico,
+    niveisPorTopico,
     arquivosQuestoes: pacotesQuestoes.map((p) => p.nome)
   };
   const corpo = JSON.stringify(indice);

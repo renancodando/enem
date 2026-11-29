@@ -85,6 +85,7 @@ export default async function montar(alvo, { consulta }) {
           <h1>Treine com <em>tempo de prova</em></h1>
           <p>Cronômetro, folha de respostas, marcação para revisão e salvamento automático. Pode parar no meio e continuar depois de onde parou.</p>
         </div>
+        <a class="botao" href="#/listas">${bruto(icone('check-quadrado'))}Listas por assunto</a>
       </header>
 
       ${andamento.length ? html`

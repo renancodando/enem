@@ -11,6 +11,7 @@ const ROTAS = [
   ['questoes', 'questoes', () => import('../paginas/questoes.js'), 'Questões'],
   ['questoes/:id', 'questoes', () => import('../paginas/questoes.js'), 'Questão'],
   ['simulados', 'simulados', () => import('../paginas/simulados.js'), 'Simulados'],
+  ['listas', 'simulados', () => import('../paginas/listas.js'), 'Listas de Exercícios'],
   ['simulados/:id', 'simulados', () => import('../paginas/simulado-execucao.js'), 'Simulado'],
   ['redacao', 'redacao', () => import('../paginas/redacao.js'), 'Redação'],
   ['redacao/:aba', 'redacao', () => import('../paginas/redacao.js'), 'Redação'],

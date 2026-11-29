@@ -91,7 +91,7 @@ export default async function montar(alvo, { params, consulta }) {
       return `<div class="linha-questao" ${i === atual ? 'aria-current="true"' : ''}>
         <span class="marcador-status" data-s="${s}" title="${s}"></span>
         <div><strong>${escapar(q.id.toUpperCase())} · ${escapar(topicoPorId(q.topico)?.nome ?? nomeDisciplina(q.disciplina))}</strong>
-        <small class="trecho">${escapar(q._trecho)}</small>
+        <small class="trecho">${escapar((q._trecho ??= textoPuro(q.enunciado).slice(0, 90)))}</small>
         <small>${escapar(nomeDisciplina(q.disciplina))} · ${DIFICULDADES[q.dificuldade]}${st?.favorita ? ' · ★' : ''}</small></div></div>`;
     },
     aoClicar: (_, i) => abrir(i)
@@ -120,7 +120,8 @@ export default async function montar(alvo, { params, consulta }) {
       const st = estados.get(q.id);
       if (filtros.status === 'favorita' && !st?.favorita) return false;
       if (filtros.status && filtros.status !== 'favorita' && statusQuestao(st) !== filtros.status) return false;
-      if (termo && !q._busca.includes(termo)) return false;
+      // texto de busca só é montado na primeira busca: com 11 mil questões, fazer isso na abertura custava meio segundo
+      if (termo && !(q._busca ??= normalizar(`${textoPuro(q.enunciado)} ${q.alternativas.join(' ')} ${q.id}`)).includes(termo)) return false;
       return true;
     });
     if (filtros.ordem === 'aleatoria') visiveis = embaralhar(visiveis);
@@ -179,11 +180,6 @@ export default async function montar(alvo, { params, consulta }) {
 
   preencherSelecoes();
   [todas, estados] = await Promise.all([carregarQuestoes(undefined, { geradas: true }), estadoDasQuestoes()]);
-  for (const q of todas) {
-    const puro = textoPuro(q.enunciado);
-    q._trecho = puro.slice(0, 90);
-    q._busca = normalizar(`${puro} ${q.alternativas.join(' ')} ${q.id}`);
-  }
   filtrar();
   if (params.id) {
     const i = visiveis.findIndex((q) => q.id === params.id);

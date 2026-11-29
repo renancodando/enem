@@ -3,8 +3,9 @@ import { criarSorteio } from './base.js';
 import matematica from './matematica.js';
 import natureza from './natureza.js';
 import humanas from './humanas.js';
+import exatas2 from './exatas-2.js';
 
-export const MODELOS = [...matematica, ...natureza, ...humanas];
+export const MODELOS = [...matematica, ...natureza, ...humanas, ...exatas2];
 export const VARIACOES_POR_MODELO = 160;
 
 const modeloPorId = new Map(MODELOS.map((m) => [m.id, m]));

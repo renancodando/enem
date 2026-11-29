@@ -80,6 +80,9 @@ export async function validarConteudo() {
   // geradas: mesmas regras, mais a checagem de quantas precisaram de distrator de reserva (sinal de modelo fraco)
   const { MODELOS, variacoesDoModelo } = await importar(path.join(pasta('geradores'), 'index.js'));
   let totalGeradas = 0;
+  const { questoesDeCartoes } = await importar(path.join(pasta('geradores'), 'cartoes.js'));
+  const deCartoes = questoesDeCartoes(aulas);
+  for (const q of deCartoes) validarQuestao(q);
   for (const m of MODELOS) {
     const vs = variacoesDoModelo(m);
     totalGeradas += vs.length;
@@ -119,7 +122,7 @@ export async function validarConteudo() {
   const urls = [...new Set(aulas.flatMap((a) => (a.referencias ?? []).map((r) => r.url).filter(Boolean)))];
   for (const u of urls) if (!/^https?:\/\//.test(u)) erros.push(`referência com URL inválida: ${u}`);
 
-  return { erros, avisos, totais: { aulas: aulas.length, questoes: totalQuestoes, questoesGeradas: totalGeradas, modelos: MODELOS.length, temas: TEMAS.length, baralhos: baralhos.length } };
+  return { erros, avisos, totais: { aulas: aulas.length, questoes: totalQuestoes, questoesGeradas: totalGeradas, questoesCartoes: deCartoes.length, modelos: MODELOS.length, temas: TEMAS.length, baralhos: baralhos.length } };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

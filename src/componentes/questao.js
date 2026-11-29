@@ -17,7 +17,9 @@ export function cabecalhoQuestao(q, numero) {
       ${tp ? html`<span class="etiqueta etiqueta-neutra">${tp.nome}</span>` : ''}
       <span class="etiqueta ${q.dificuldade === 3 ? 'etiqueta-laranja' : 'etiqueta-neutra'}">${DIFICULDADES[q.dificuldade]}</span>
       ${q.habilidade ? html`<span class="etiqueta etiqueta-neutra" title="Habilidade da Matriz de Referência">${q.habilidade.replace('-', ' ')}</span>` : ''}
-      ${q.gerada
+      ${q.origem === 'cartao'
+        ? html`<span class="etiqueta" title="Questão de fixação montada a partir dos cartões da aula; as alternativas erradas são respostas de outros cartões da mesma disciplina. Não é do Inep.">Fixação · cartões da aula</span>`
+        : q.gerada
         ? html`<span class="etiqueta" title="Variação gerada por um modelo autoral: os números e o contexto mudam, o gabarito e a resolução são calculados. Não é do Inep.">Gerada por modelo</span>`
         : html`<span class="etiqueta" title="Questão escrita pela equipe da plataforma, não é do Inep">Autoral inédita</span>`}
     </div>`;
