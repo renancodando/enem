@@ -85,8 +85,8 @@ export default async function montar(alvo, { params, consulta }) {
         <div class="aula-ferramentas">
           <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="favoritar" aria-pressed="${!!progresso.favorita}">${bruto(icone('estrela'))}<span>Favoritar</span></button>
           <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="modo-leitura" aria-pressed="false">${bruto(icone('livro-aberto'))}<span>Modo leitura</span></button>
-          <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="fonte" data-delta="-1" aria-label="Diminuir texto">A−</button>
-          <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="fonte" data-delta="1" aria-label="Aumentar texto">A+</button>
+          <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="fonte" data-delta="-1">A−<span class="visualmente-oculto"> diminuir texto</span></button>
+          <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="fonte" data-delta="1">A+<span class="visualmente-oculto"> aumentar texto</span></button>
           <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="tema-leitura">${bruto(icone('contraste'))}<span>Papel/escuro</span></button>
           <button type="button" class="botao botao-pequeno botao-fantasma" data-acao="anotacoes" aria-expanded="false">${bruto(icone('nota'))}<span>Anotações</span></button>
         </div>

@@ -105,7 +105,7 @@ export function converter(texto) {
       saida.push(`<aside class="bloco bloco-${tipo}"><p class="bloco-rotulo"><svg class="ic"><use href="#i-${ic}"/></svg>${esc(titulo || rotulo)}</p>${converter(interno.join('\n'))}</aside>`);
       continue;
     }
-    if (aparada.startsWith('### ')) { saida.push(`<h4>${inline(aparada.slice(4))}</h4>`); i++; continue; }
+    if (aparada.startsWith('### ')) { saida.push(`<h3>${inline(aparada.slice(4))}</h3>`); i++; continue; }
     if (aparada.startsWith('## ')) { saida.push(`<h3>${inline(aparada.slice(3))}</h3>`); i++; continue; }
     if (aparada.startsWith('|')) {
       const t = [];

@@ -144,6 +144,7 @@ sup, sub { font-size: .72em; line-height: 0; }
 .veredito[data-acertou="true"] .ic { background: rgba(69, 217, 143, .18); }
 .veredito[data-acertou="false"] { color: #ffb3ae; }
 .veredito[data-acertou="false"] .ic { background: rgba(255, 122, 115, .18); }
+.titulo-resolucao { font-size: 1rem; color: var(--area-cor-clara, var(--ciano-claro)); }
 .resolucao { --fonte-leitura: .96; padding: 16px 18px; border-radius: var(--raio); background: rgba(3, 18, 17, .7); border: 1px solid var(--borda-sutil); }
 .por-alternativa { display: grid; gap: 8px; }
 .por-alternativa li { display: flex; gap: 10px; align-items: flex-start; font-size: .92em; }
@@ -178,7 +179,7 @@ html[data-modo-leitura] .cabecalho-aula { margin-inline: auto; max-width: 76ch; 
 @container conteudo (max-width: 720px) {
   .sumario { position: sticky; top: var(--altura-topo); z-index: 5; padding: 8px; margin-inline: calc(-1 * var(--margem)); border-radius: 0; border-inline: 0; background: rgba(2, 15, 14, .95); }
   .sumario-titulo { display: none; }
-  .aula-ferramentas .botao span { display: none; }
+  .aula-ferramentas .botao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .painel-anotacoes { bottom: calc(80px + var(--seguro-baixo)); }
   .riscar { width: 34px; }
 }

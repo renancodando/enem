@@ -40,14 +40,14 @@ function numeros(perfil) {
     ['camadas', n.flashcards, 'Flashcards']
   ];
   return html`
-    <div class="faixa-numeros" role="list">
-      <button class="faixa-meta" type="button" data-acao="meta" role="listitem" aria-label="Minha meta: Enem ${perfil.metaAno}. Alterar meta">
+    <div class="faixa-numeros">
+      <button class="faixa-meta" type="button" data-acao="meta" aria-label="Minha meta: Enem ${perfil.metaAno}. Alterar meta">
         ${bruto(icone('alvo', 'faixa-icone'))}
         <span><strong>Minha meta</strong><small>ENEM ${perfil.metaAno}</small></span>
         ${bruto(icone('chevron-baixo', 'faixa-chevron'))}
       </button>
       ${celulas.map(([ic, valor, rotulo]) => html`
-        <div class="faixa-celula" role="listitem">
+        <div class="faixa-celula">
           ${bruto(icone(ic, 'faixa-icone'))}
           <span><strong data-contar="${valor}">${formatarNumero(valor)}</strong><small>${rotulo}</small></span>
         </div>`)}

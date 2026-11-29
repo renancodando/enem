@@ -19,7 +19,7 @@
 @container conteudo (max-width: 760px) {
   .barra-simulado { grid-template-columns: minmax(0, 1fr) auto; }
   .barra-simulado .acoes { grid-column: 1 / -1; }
-  .barra-simulado .acoes .botao span { display: none; }
+  .barra-simulado .acoes .botao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .barra-simulado .acoes .botao { flex: 1; }
   .navegacao-simulado .botao { flex: 1 1 140px; }
 }

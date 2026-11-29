@@ -10,8 +10,11 @@
     "preview": "vite preview --port 4173",
     "test": "vitest run",
     "validar": "node scripts/validar-conteudo.js",
+    "indice": "node scripts/gerar-indice.js",
     "e2e": "node scripts/e2e.js",
-    "medir": "node scripts/medir-desempenho.js"
+    "medir": "node scripts/medir-desempenho.js",
+    "icones": "node scripts/gerar-icones.js",
+    "qualidade": "npm run validar && npm test && npm run build && npm run e2e"
   },
   "author": "RNCWEB",
   "license": "MIT",
@@ -19,7 +22,11 @@
     "@fontsource-variable/sora": "^5.3.0",
     "axe-core": "^4.10.3",
     "fake-indexeddb": "^6.2.8",
+    "lighthouse": "^12.6.1",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

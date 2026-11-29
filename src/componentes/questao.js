@@ -50,10 +50,10 @@ export function htmlResolucao(q, escolhida) {
   return html`
     <p class="veredito" data-acertou="${acertou}">${bruto(icone(acertou ? 'check' : 'x'))}${escolhida == null ? `Gabarito: ${LETRAS[q.correta]}` : acertou ? 'Você acertou!' : `Não foi dessa vez. Gabarito: ${LETRAS[q.correta]}`}</p>
     <div class="resolucao texto-aula">
-      <h4>Resolução comentada</h4>
+      <h3 class="titulo-resolucao">Resolução comentada</h3>
       ${bruto(converter(q.resolucao))}
       ${q.porQue?.length ? html`
-        <h4>Alternativa por alternativa</h4>
+        <h3 class="titulo-resolucao">Alternativa por alternativa</h3>
         <ul class="por-alternativa">
           ${q.porQue.map((txt, i) => html`<li data-certa="${i === q.correta}"><span class="letra">${LETRAS[i]}</span><span>${bruto(inline(txt))}</span></li>`)}
         </ul>` : ''}

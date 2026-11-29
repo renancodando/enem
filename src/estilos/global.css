@@ -393,7 +393,7 @@ html[data-economia] .topo, html[data-economia] dialog::backdrop, html[data-econo
   .topo-marca svg { width: 32px; height: 32px; stroke: none; }
   .topo-menu { display: none; }
   .busca-gatilho { width: 42px; flex: none; padding: 0; justify-content: center; border-radius: 50%; margin-left: auto; }
-  .busca-texto { display: none; }
+  .busca-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .topo-acoes { margin-left: 0; }
   .pilula-xp { display: none; }
   .sino { width: 40px; height: 40px; }
