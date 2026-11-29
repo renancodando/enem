@@ -1,0 +1,31 @@
+/* Plano: semana em colunas, calendário mensal e itens com marcador. RNCWEB */
+.lista-plano { display: grid; gap: 8px; }
+.item-plano { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--raio); border: 1px solid var(--borda-sutil); background: rgba(3, 18, 17, .55); min-width: 0; }
+.item-plano > .ic { width: 20px; height: 20px; color: var(--area-cor); flex: none; }
+.item-plano .linha-item-texto { flex: 1; }
+.item-plano[data-feito="true"] strong { text-decoration: line-through; color: var(--texto-3); }
+.grade-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.coluna-dia { display: grid; align-content: start; gap: 10px; padding: 12px; border-radius: var(--raio-g); border: 1px solid var(--borda-sutil); background: rgba(3, 18, 17, .45); min-width: 0; }
+.coluna-dia[data-hoje="true"] { border-color: var(--borda-forte); background: rgba(47, 211, 193, .06); }
+.coluna-dia header { display: grid; }
+.coluna-dia header small { color: var(--texto-3); font-size: .74rem; }
+.coluna-dia .item-plano { padding: 8px; gap: 8px; flex-wrap: wrap; }
+.coluna-dia .item-plano > .ic { display: none; }
+.coluna-dia .linha-item-texto strong { white-space: normal; font-size: .84rem; }
+.grade-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.grade-dias .entrada { padding-inline: 8px; text-align: center; }
+.calendario-mes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.cabecalho-cal { text-align: center; font-size: .74rem; color: var(--texto-3); padding-bottom: 4px; }
+.dia-cal { position: relative; display: grid; align-content: start; gap: 2px; min-height: 64px; padding: 8px; border-radius: 10px; border: 1px solid var(--borda-sutil); background: rgba(3, 18, 17, .5); overflow: hidden; }
+.dia-cal small { font-size: .7rem; color: var(--texto-3); }
+.dia-cal i { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p) * 1%); background: var(--area-cor); }
+.dia-cal[data-hoje="true"] { border-color: var(--area-cor); }
+.dia-cal[data-passado="true"] { opacity: .6; }
+@container conteudo (max-width: 1100px) {
+  .grade-semana { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+}
+@container conteudo (max-width: 520px) {
+  .grade-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dia-cal { min-height: 48px; padding: 5px; }
+  .dia-cal small { display: none; }
+}

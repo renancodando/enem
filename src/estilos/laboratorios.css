@@ -1,0 +1,26 @@
+.lab { display: grid; gap: 16px; padding: clamp(14px, 2.2vw, 22px); border-radius: var(--raio-xg); border: 1px solid var(--borda-forte); background: linear-gradient(170deg, rgba(10, 44, 41, .65), rgba(3, 18, 17, .7)); container-type: inline-size; }
+.lab-cabecalho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.lab-cabecalho h3 { font-size: 1.15rem; }
+.lab-rotulo { display: flex; align-items: center; gap: 6px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja-claro); font-weight: 600; margin-bottom: 4px; }
+.lab-rotulo .ic { width: 15px; height: 15px; }
+.lab-descricao { color: var(--texto-2); font-size: .88rem; margin-top: 4px; max-width: 70ch; }
+.lab-palco { position: relative; height: clamp(220px, 52cqi, var(--altura, 340px)); border-radius: var(--raio-g); border: 1px solid var(--borda-sutil); background: radial-gradient(circle at 30% 20%, rgba(20, 80, 74, .35), rgba(2, 12, 11, .85)); overflow: hidden; touch-action: pan-y; }
+.lab-palco canvas { position: absolute; inset: 0; }
+.lab-leituras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 8px; }
+.lab-leituras:empty { display: none; }
+.lab-leitura { padding: 10px 12px; border-radius: var(--raio); background: rgba(3, 18, 17, .7); border: 1px solid var(--borda-sutil); display: grid; gap: 2px; }
+.lab-leitura span { font-size: .72rem; color: var(--texto-3); text-transform: uppercase; letter-spacing: .06em; }
+.lab-leitura strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ciano-claro); }
+.lab-controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 18px; }
+.lab-deslizante span { display: flex; justify-content: space-between; gap: 8px; }
+.lab-deslizante output { color: var(--texto); font-variant-numeric: tabular-nums; font-weight: 600; }
+.lab-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-extra { display: grid; gap: 10px; }
+.grade-cem { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 300px); margin: auto; }
+.grade-cem i { aspect-ratio: 1; border-radius: 3px; background: rgba(120, 220, 210, .12); transition: background .25s; }
+.grade-cem i.on { background: var(--ciano); }
+.punnett { border-collapse: collapse; margin: auto; font-variant-numeric: tabular-nums; }
+.punnett th, .punnett td { border: 1px solid var(--borda); padding: 8px 12px; text-align: center; min-width: 54px; }
+.punnett th { color: var(--laranja-claro); background: rgba(245, 154, 54, .08); }
+.punnett td { background: rgba(3, 18, 17, .6); }
+/* RNCWEB */

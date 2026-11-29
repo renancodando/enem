@@ -1,0 +1,25 @@
+/* Ambiente de prova: menos distração, relógio sempre à vista. RNCWEB */
+.pagina-simulado { gap: 16px; }
+.barra-simulado { position: sticky; top: var(--altura-topo); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 18px; padding: 12px 16px; border-radius: var(--raio-g); border: 1px solid rgba(245, 154, 54, .35); background: rgba(16, 14, 8, .92); backdrop-filter: blur(8px); }
+.barra-simulado-titulo { display: grid; min-width: 0; }
+.barra-simulado-titulo strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra-simulado-titulo small { color: var(--texto-3); font-size: .78rem; }
+.relogio-simulado { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--laranja-claro); letter-spacing: .02em; }
+.relogio-simulado[data-alerta="sim"] { color: var(--vermelho); animation: pulsar 1.2s ease-in-out infinite; }
+.folha-respostas { display: grid; gap: 10px; padding: 16px; border-radius: var(--raio-g); border: 1px solid var(--borda); background: rgba(3, 18, 17, .85); animation: subir .25s var(--facil) both; }
+.grade-folha { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.grade-folha button { display: grid; justify-items: center; gap: 0; padding: 6px 0; border-radius: 10px; border: 1px solid var(--borda-sutil); background: rgba(120, 220, 210, .06); font-size: .85rem; font-weight: 600; }
+.grade-folha button small { font-size: .7rem; color: var(--texto-3); font-weight: 500; }
+.grade-folha button[data-estado="respondida"] { background: rgba(47, 211, 193, .18); border-color: rgba(47, 211, 193, .45); }
+.grade-folha button[data-marcada="true"] { box-shadow: inset 0 -3px 0 var(--laranja); }
+.grade-folha button[aria-current="true"] { outline: 2px solid var(--ciano-claro); outline-offset: 1px; }
+.navegacao-simulado { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.navegacao-simulado [data-acao="marcar"][aria-pressed="true"] { --b-fundo: rgba(245, 154, 54, .16); color: var(--laranja-claro); }
+.revisao-questao summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: .92rem; }
+@container conteudo (max-width: 760px) {
+  .barra-simulado { grid-template-columns: minmax(0, 1fr) auto; }
+  .barra-simulado .acoes { grid-column: 1 / -1; }
+  .barra-simulado .acoes .botao span { display: none; }
+  .barra-simulado .acoes .botao { flex: 1; }
+  .navegacao-simulado .botao { flex: 1 1 140px; }
+}
