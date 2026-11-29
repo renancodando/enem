@@ -1,4 +1,5 @@
 // Aulas de Biologia — texto autoral. RNCWEB
+import novas from './partes/biologia-2.js';
 const base = { area: 'natureza', disciplina: 'biologia', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências da Natureza e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 const amabis = { texto: 'AMABIS, J. M.; MARTHO, G. R. Biologia Moderna. São Paulo: Moderna.' };
@@ -237,5 +238,6 @@ Diferenças entre vacina e soro, interpretação de gráficos de anticorpos (res
       { frente: 'O que é imunidade coletiva?', verso: 'Proteção indireta quando a maioria está imune e o agente circula menos.' }
     ],
     referencias: [matriz, amabis, { texto: 'Ministério da Saúde — Programa Nacional de Imunizações', url: 'https://www.gov.br/saude' }]
-  }
+  },
+  ...novas
 ];

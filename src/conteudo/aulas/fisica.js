@@ -1,4 +1,5 @@
 // Aulas de Física — texto autoral. RNCWEB
+import novas from './partes/fisica-2.js';
 const base = { area: 'natureza', disciplina: 'fisica', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências da Natureza e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 const halliday = { texto: 'HALLIDAY, D.; RESNICK, R.; WALKER, J. Fundamentos de Física. Rio de Janeiro: LTC.' };
@@ -336,5 +337,6 @@ Muito cobrado: identificar o fenômeno ondulatório numa situação cotidiana, r
       { frente: 'Lápis “quebrado” no copo d’água', verso: 'Refração da luz.' }
     ],
     referencias: [matriz, halliday]
-  }
+  },
+  ...novas
 ];

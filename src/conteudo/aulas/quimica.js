@@ -1,4 +1,5 @@
 // Aulas de Química — texto autoral. RNCWEB
+import novas from './partes/quimica-2.js';
 const base = { area: 'natureza', disciplina: 'quimica', revisao: { status: 'pendente' } };
 const matriz = { texto: 'Inep — Matriz de Referência do Enem: Ciências da Natureza e suas Tecnologias', url: 'https://download.inep.gov.br/download/enem/matriz_referencia.pdf' };
 const atkins = { texto: 'ATKINS, P.; JONES, L. Princípios de Química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman.' };
@@ -239,5 +240,6 @@ O Enem raramente pede nomenclatura completa; pede **identificar a função** num
       { frente: 'Cadeia heterogênea', verso: 'Tem heteroátomo (O, N, S…) entre carbonos.' }
     ],
     referencias: [matriz, atkins]
-  }
+  },
+  ...novas
 ];
