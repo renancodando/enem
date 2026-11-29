@@ -11,7 +11,7 @@ export function graficoBarras({ titulo, dados, formatar = String, altura = 200, 
   if (!dados.length) return `<p class="secao-intro">Sem dados ainda para “${escapar(titulo)}”.</p>`;
   const largura = 640;
   const margem = { t: 18, d: 8, b: 34, e: 40 };
-  const max = maximo ?? Math.max(1, ...dados.map((d) => d.valor));
+  const max = maximo ?? Math.max(4, ...dados.map((d) => d.valor));
   const passo = (largura - margem.e - margem.d) / dados.length;
   const larguraBarra = Math.max(4, Math.min(48, passo * .64));
   const Y = (v) => margem.t + (altura - margem.t - margem.b) * (1 - v / max);
@@ -36,7 +36,7 @@ export function graficoLinhas({ titulo, rotulos, series, formatar = String, altu
   const largura = 640;
   const margem = { t: 16, d: 12, b: 34, e: 44 };
   const todosValores = series.flatMap((s) => s.valores.filter((v) => v != null));
-  const max = maximo ?? Math.max(1, ...todosValores);
+  const max = maximo ?? Math.max(4, ...todosValores);
   const X = (i) => margem.e + (rotulos.length === 1 ? (largura - margem.e - margem.d) / 2 : ((largura - margem.e - margem.d) * i) / (rotulos.length - 1));
   const Y = (v) => margem.t + (altura - margem.t - margem.b) * (1 - (v - minimo) / (max - minimo || 1));
   const marcasY = [0, .25, .5, .75, 1].map((f) => minimo + (max - minimo) * f);

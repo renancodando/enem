@@ -29,6 +29,8 @@ a.linha-item:hover { border-color: var(--borda-forte); background: rgba(47, 211,
 .barra-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 14px; border-radius: var(--raio-g); border: 1px solid var(--borda-sutil); background: rgba(3, 18, 17, .5); }
 .barra-filtros .campo { flex: 1 1 160px; min-width: 0; }
 .barra-filtros .campo-busca { flex: 2 1 240px; }
+.barra-filtros .campo:not(.campo-busca) { max-width: 280px; }
+.cartao.secao { align-content: start; }
 .contagem-resultados { font-size: .85rem; color: var(--texto-2); }
 
 .duas-colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }

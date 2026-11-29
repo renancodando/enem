@@ -59,7 +59,7 @@ export default async function montar(alvo, { params, consulta }) {
     .linha-questao:hover { background: rgba(47,211,193,.06); }
     .linha-questao[aria-current="true"] { border-color: var(--borda-forte); background: rgba(47,211,193,.09); }
     .linha-questao div { min-width: 0; flex: 1; }
-    .linha-questao strong { display: block; font-size: .85rem; }
+    .linha-questao strong { display: block; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .linha-questao small { display: block; font-size: .76rem; color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .linha-questao .trecho { color: var(--texto-2); }
     .banco-navegacao { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
