@@ -26,7 +26,7 @@ export function agendar(estado, qualidade, dia = hoje()) {
 
 let cacheAvulsos = null;
 async function baralhosAvulsos() {
-  cacheAvulsos ??= (await import('../conteudo/flashcards.js')).default;
+  cacheAvulsos ??= Promise.all([import('../conteudo/flashcards.js'), import('../conteudo/flashcards-derivados.js')]).then(([a, d]) => [...a.default, ...d.default]);
   return cacheAvulsos;
 }
 
@@ -38,6 +38,7 @@ export async function cartoesDaDisciplina(disciplina) {
     for (const aula of await carregarAulasDoArquivo(arq)) {
       if (aula.disciplina !== disciplina) continue;
       (aula.flashcards ?? []).forEach((c, i) => cartoes.push({ id: `aula:${aula.id}:${i}`, frente: c.frente, verso: c.verso, origem: aula.tituloCurto ?? aula.titulo, disciplina }));
+      (aula.formulas ?? []).forEach((f, i) => cartoes.push({ id: `formula:${aula.id}:${i}`, frente: `Fórmula: ${f.nome}`, verso: `${f.expressao}${f.explicacao ? ` — ${f.explicacao}` : ''}`, origem: aula.tituloCurto ?? aula.titulo, disciplina }));
     }
   }
   for (const b of await baralhosAvulsos()) {
@@ -50,7 +51,7 @@ export async function cartoesDaDisciplina(disciplina) {
 
 export async function disciplinasComCartoes() {
   const contagem = {};
-  for (const a of INDICE.aulas) contagem[a.disciplina] = (contagem[a.disciplina] ?? 0) + a.nFlashcards;
+  for (const a of INDICE.aulas) contagem[a.disciplina] = (contagem[a.disciplina] ?? 0) + a.nFlashcards + (a.nFormulas ?? 0);
   for (const b of await baralhosAvulsos()) contagem[b.disciplina] = (contagem[b.disciplina] ?? 0) + b.cartoes.length;
   for (const c of await todos('cartoesProprios')) contagem[c.disciplina] = (contagem[c.disciplina] ?? 0) + 1;
   return Object.entries(contagem).filter(([, n]) => n).map(([disciplina, total]) => ({ disciplina, nome: nomeDisciplina(disciplina), total }));

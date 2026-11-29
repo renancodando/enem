@@ -32,9 +32,9 @@ async function importarArquivo(rel, exportacao = 'default') {
 export async function gerarIndice() {
   const pacotesAulas = await importarPasta('aulas');
   const pacotesQuestoes = await importarPasta('questoes');
-  const pacotesMapas = await importarPasta('mapas');
+  const pacotesMapas = (await importarPasta('mapas')).filter((p) => p.nome !== 'derivados.gerado');
   const temas = (await importarArquivo('redacao/temas.js', 'TEMAS')) ?? [];
-  const cartoesAvulsos = (await importarArquivo('flashcards.js')) ?? [];
+  const cartoesAvulsos = [...((await importarArquivo('flashcards.js')) ?? []), ...((await importarArquivo('flashcards-derivados.js')) ?? [])];
   const labs = (await importarArquivo('../laboratorios/registro.js', 'LABORATORIOS')) ?? [];
 
   const questoesPorTopico = {};
@@ -67,20 +67,23 @@ export async function gerarIndice() {
   const aulas = [];
   for (const { nome, dados } of pacotesAulas) {
     for (const a of dados) {
-      totalCartoes += a.flashcards?.length ?? 0;
+      totalCartoes += (a.flashcards?.length ?? 0) + (a.formulas?.length ?? 0);
       aulas.push({
         id: a.id, titulo: a.titulo, tituloCurto: a.tituloCurto ?? a.titulo, area: a.area, disciplina: a.disciplina,
         arquivo: nome, topico: a.topico, ordem: a.ordem ?? 99, duracaoMin: a.duracaoMin, nivel: a.nivel,
         habilidades: a.habilidades ?? [], prerequisitos: a.prerequisitos ?? [], resumoCurto: a.resumoCurto ?? '',
-        nFlashcards: a.flashcards?.length ?? 0, nQuestoes: questoesPorAula[a.id] ?? 0, revisao: a.revisao?.status ?? 'pendente',
+        nFlashcards: a.flashcards?.length ?? 0, nFormulas: a.formulas?.length ?? 0, nQuestoes: questoesPorAula[a.id] ?? 0, revisao: a.revisao?.status ?? 'pendente',
         laboratorios: (a.secoes ?? []).filter((s) => s.laboratorio).map((s) => s.laboratorio)
       });
     }
   }
   aulas.sort((x, y) => x.area.localeCompare(y.area) || x.disciplina.localeCompare(y.disciplina) || x.ordem - y.ordem);
 
+  const derivados = await gerarMapasDerivados(pacotesAulas.flatMap((p) => p.dados), pacotesMapas.flatMap((p) => p.dados));
   const mapas = [];
-  for (const { dados } of pacotesMapas) for (const m of dados) mapas.push({ id: m.id, titulo: m.titulo, disciplina: m.disciplina, area: m.area, nos: contarNos(m.raiz) });
+  for (const { nome, dados } of [...pacotesMapas, { nome: 'derivados.gerado', dados: derivados }]) {
+    for (const m of dados) mapas.push({ id: m.id, titulo: m.titulo, disciplina: m.disciplina, area: m.area, arquivo: nome, derivado: !!m.derivado, nos: contarNos(m.raiz) });
+  }
 
   const indice = {
     totais: {
@@ -109,6 +112,44 @@ export async function gerarIndice() {
   const anterior = await readFile(destino, 'utf8').catch(() => '');
   if (anterior !== texto) await writeFile(destino, texto);
   return indice;
+}
+
+// Mapas derivados das aulas: seções, termos em negrito, fórmulas e resumo viram nós. Disciplinas ganham um mapa-índice.
+const limparMarcacao = (t) => t.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, '$1/$2').replace(/[\^_]\{([^}]*)\}/g, '$1').replace(/√\{([^}]*)\}/g, '√$1').replace(/\*\*|\*/g, '').trim();
+const no = (rotulo, filhos = [], nota) => ({ rotulo, ...(nota ? { nota } : {}), filhos });
+
+async function gerarMapasDerivados(aulas, manuais) {
+  const { TOPICOS } = await importarArquivo('topicos.js', 'TOPICOS').then((t) => ({ TOPICOS: t }));
+  const { DISCIPLINAS } = await import(pathToFileURL(path.join(pastaConteudo, 'catalogo.js')).href);
+  const comMapa = new Set(manuais.map((m) => m.aula).filter(Boolean));
+  const mapas = [];
+  for (const a of aulas) {
+    if (comMapa.has(a.id)) continue;
+    const secoes = (a.secoes ?? []).map((s) => {
+      const termos = [...new Set([...s.texto.matchAll(/\*\*([^*\n]{2,42})\*\*/g)].map((m) => limparMarcacao(m[1])))].slice(0, 5);
+      const subtitulos = [...s.texto.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => limparMarcacao(m[1])).slice(0, 4);
+      return no(limparMarcacao(s.titulo), [...subtitulos, ...termos].slice(0, 6).map((r) => no(r)));
+    });
+    const extras = [];
+    if (a.formulas?.length) extras.push(no('Fórmulas', a.formulas.map((f) => no(f.nome, [], limparMarcacao(f.expressao)))));
+    if (a.resumo?.length) extras.push(no('Para lembrar', a.resumo.map((r) => no(limparMarcacao(r)))));
+    mapas.push({ id: `mapa-aula-${a.id}`, titulo: a.tituloCurto ?? a.titulo, disciplina: a.disciplina, area: a.area, aula: a.id, derivado: true, raiz: no(a.tituloCurto ?? a.titulo, [...secoes, ...extras], a.resumoCurto) });
+  }
+  for (const [d, topicos] of Object.entries(TOPICOS)) {
+    const daDisc = aulas.filter((a) => a.disciplina === d);
+    if (!daDisc.length) continue;
+    mapas.push({
+      id: `mapa-disciplina-${d}`, titulo: `${DISCIPLINAS[d].nome}: visão geral`, disciplina: d, area: DISCIPLINAS[d].area, derivado: true,
+      raiz: no(DISCIPLINAS[d].nome, topicos.map((t) => {
+        const aula = daDisc.find((a) => a.topico === t.id);
+        return no(t.nome, (aula?.secoes ?? []).map((s) => no(limparMarcacao(s.titulo))), aula?.resumoCurto);
+      }))
+    });
+  }
+  const texto = `// Gerado por scripts/gerar-indice.js a partir das aulas — não edite à mão. RNCWEB\nexport default ${JSON.stringify(mapas)};\n`;
+  const destino = path.join(pastaConteudo, 'mapas/derivados.gerado.js');
+  if ((await readFile(destino, 'utf8').catch(() => '')) !== texto) await writeFile(destino, texto);
+  return mapas;
 }
 
 function contarNos(no) {

@@ -3,6 +3,8 @@ const de = (carregarArquivo, nome) => () => carregarArquivo().then((m) => ({ def
 const mat = () => import('./matematica.js');
 const fis = () => import('./fisica.js');
 const qb = () => import('./quimica-biologia.js');
+const ex = () => import('./extras-exatas.js');
+const ec = () => import('./extras-ciencias.js');
 
 export const LABORATORIOS = [
   { id: 'porcentagem', titulo: 'Porcentagem e fator multiplicativo', disciplina: 'matematica', area: 'matematica', descricao: 'Grade de 100%, aumentos e descontos.', carregar: de(mat, 'porcentagem') },
@@ -20,5 +22,39 @@ export const LABORATORIOS = [
   { id: 'gases', titulo: 'Gases ideais', disciplina: 'quimica', area: 'natureza', descricao: 'Pressão, volume e temperatura.', carregar: de(qb, 'gases') },
   { id: 'ph', titulo: 'Titulação e pH', disciplina: 'quimica', area: 'natureza', descricao: 'Ácido forte + base forte.', carregar: de(qb, 'ph') },
   { id: 'genetica', titulo: 'Quadro de Punnett', disciplina: 'biologia', area: 'natureza', descricao: 'Cruzamentos monoíbridos.', carregar: de(qb, 'genetica') },
-  { id: 'presa-predador', titulo: 'Presa e predador', disciplina: 'biologia', area: 'natureza', descricao: 'Oscilações de populações.', carregar: de(qb, 'presaPredador') }
+  { id: 'presa-predador', titulo: 'Presa e predador', disciplina: 'biologia', area: 'natureza', descricao: 'Oscilações de populações.', carregar: de(qb, 'presaPredador') },
+  { id: 'trigonometria', titulo: 'Ciclo trigonométrico', disciplina: 'matematica', area: 'matematica', descricao: 'Seno, cosseno e tangente no círculo.', carregar: de(ex, 'trigonometria') },
+  { id: 'exponencial', titulo: 'Exponencial e logaritmo', disciplina: 'matematica', area: 'matematica', descricao: 'Crescimento, decaimento e o expoente.', carregar: de(ex, 'exponencial') },
+  { id: 'progressoes', titulo: 'PA × PG', disciplina: 'matematica', area: 'matematica', descricao: 'Somar ou multiplicar a razão.', carregar: de(ex, 'progressoes') },
+  { id: 'combinatoria', titulo: 'Arranjo × combinação', disciplina: 'matematica', area: 'matematica', descricao: 'Quando a ordem importa.', carregar: de(ex, 'combinatoria') },
+  { id: 'solidos', titulo: 'Cilindro × cone', disciplina: 'matematica', area: 'matematica', descricao: 'Volume e o famoso um terço.', carregar: de(ex, 'solidos') },
+  { id: 'pitagoras', titulo: 'Teorema de Pitágoras', disciplina: 'matematica', area: 'matematica', descricao: 'Quadrados sobre os lados.', carregar: de(ex, 'pitagoras') },
+  { id: 'distancia-pontos', titulo: 'Distância e reta', disciplina: 'matematica', area: 'matematica', descricao: 'Geometria analítica no plano.', carregar: de(ex, 'distancia') },
+  { id: 'circulo', titulo: 'Círculo: comprimento e área', disciplina: 'matematica', area: 'matematica', descricao: 'O efeito de dobrar o raio.', carregar: de(ex, 'circulo') },
+  { id: 'muv', titulo: 'Gráficos do MUV', disciplina: 'fisica', area: 'natureza', descricao: 'Velocidade e posição no tempo.', carregar: de(ex, 'muv') },
+  { id: 'queda-livre', titulo: 'Queda livre', disciplina: 'fisica', area: 'natureza', descricao: 'Terra, Lua e Marte.', carregar: de(ex, 'queda') },
+  { id: 'pressao-hidrostatica', titulo: 'Pressão hidrostática', disciplina: 'fisica', area: 'natureza', descricao: 'Lei de Stevin em vários líquidos.', carregar: de(ex, 'pressaoHidro') },
+  { id: 'empuxo', titulo: 'Empuxo e flutuação', disciplina: 'fisica', area: 'natureza', descricao: 'Densidades e fração submersa.', carregar: de(ex, 'empuxo') },
+  { id: 'escalas-termometricas', titulo: 'Escalas termométricas', disciplina: 'fisica', area: 'natureza', descricao: 'Celsius, Fahrenheit e Kelvin.', carregar: de(ex, 'termometros') },
+  { id: 'calorimetria', titulo: 'Trocas de calor', disciplina: 'fisica', area: 'natureza', descricao: 'Temperatura final de uma mistura.', carregar: de(ex, 'calorimetria') },
+  { id: 'consumo-energia', titulo: 'Consumo de energia', disciplina: 'fisica', area: 'natureza', descricao: 'kWh e conta de luz.', carregar: de(ex, 'consumoEnergia') },
+  { id: 'transformador', titulo: 'Transformador', disciplina: 'fisica', area: 'natureza', descricao: 'Espiras e tensão.', carregar: de(ex, 'transformador') },
+  { id: 'gravitacao', titulo: 'Gravitação', disciplina: 'fisica', area: 'natureza', descricao: 'Inverso do quadrado da distância.', carregar: de(ex, 'gravitacao') },
+  { id: 'refracao', titulo: 'Refração (Snell)', disciplina: 'fisica', area: 'natureza', descricao: 'Desvio da luz e reflexão total.', carregar: de(ex, 'refracao') },
+  { id: 'alavanca', titulo: 'Alavanca', disciplina: 'fisica', area: 'natureza', descricao: 'Momento de força e equilíbrio.', carregar: de(ex, 'alavanca') },
+  { id: 'mcu', titulo: 'Movimento circular', disciplina: 'fisica', area: 'natureza', descricao: 'Período, velocidade e aceleração centrípeta.', carregar: de(ex, 'mcu') },
+  { id: 'rendimento', titulo: 'Rendimento de máquinas', disciplina: 'fisica', area: 'natureza', descricao: 'Energia útil e dissipada.', carregar: de(ex, 'rendimento') },
+  { id: 'resistividade', titulo: 'Resistência de um fio', disciplina: 'fisica', area: 'natureza', descricao: '2ª lei de Ohm.', carregar: de(ex, 'resistividade') },
+  { id: 'diluicao', titulo: 'Diluição', disciplina: 'quimica', area: 'natureza', descricao: 'C₁V₁ = C₂V₂ com cor.', carregar: de(ec, 'diluicao') },
+  { id: 'concentracao', titulo: 'Concentração comum', disciplina: 'quimica', area: 'natureza', descricao: 'g/L e o soro fisiológico.', carregar: de(ec, 'concentracaoComum') },
+  { id: 'meia-vida', titulo: 'Meia-vida', disciplina: 'quimica', area: 'natureza', descricao: 'Decaimento radioativo.', carregar: de(ec, 'meiaVida') },
+  { id: 'distribuicao-eletronica', titulo: 'Distribuição eletrônica', disciplina: 'quimica', area: 'natureza', descricao: 'Diagrama de Pauling e camadas.', carregar: de(ec, 'distribuicao') },
+  { id: 'cinetica-temperatura', titulo: 'Temperatura e reação', disciplina: 'quimica', area: 'natureza', descricao: 'Por que a geladeira conserva.', carregar: de(ec, 'temperaturaReacao') },
+  { id: 'escala-ph', titulo: 'Escala de pH', disciplina: 'quimica', area: 'natureza', descricao: 'Ácido, neutro e básico no cotidiano.', carregar: de(ec, 'escalaPh') },
+  { id: 'piramide-energia', titulo: 'Pirâmide de energia', disciplina: 'biologia', area: 'natureza', descricao: 'A regra dos 10%.', carregar: de(ec, 'piramideEnergia') },
+  { id: 'crescimento-populacional', titulo: 'Crescimento populacional', disciplina: 'biologia', area: 'natureza', descricao: 'Exponencial × logístico.', carregar: de(ec, 'populacao') },
+  { id: 'hardy-weinberg', titulo: 'Hardy-Weinberg', disciplina: 'biologia', area: 'natureza', descricao: 'Frequências de alelos e genótipos.', carregar: de(ec, 'hardyWeinberg') },
+  { id: 'efeito-estufa', titulo: 'Balanço de energia', disciplina: 'geografia', area: 'humanas', descricao: 'Albedo e efeito estufa.', carregar: de(ec, 'balancoEnergetico') },
+  { id: 'fusos-horarios', titulo: 'Fusos horários', disciplina: 'geografia', area: 'humanas', descricao: '15° por hora.', carregar: de(ec, 'fusos') },
+  { id: 'escala-cartografica', titulo: 'Escala cartográfica', disciplina: 'geografia', area: 'humanas', descricao: 'Do mapa ao terreno.', carregar: de(ec, 'escalaMapa') }
 ];

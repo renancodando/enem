@@ -56,6 +56,12 @@ export const PREFIXO_QUESTAO = {
   filosofia: 'fl', sociologia: 'so', portugues: 'pt', literatura: 'li', ingles: 'in', espanhol: 'es', artes: 'ar', 'educacao-fisica': 'ef', tic: 'ti'
 };
 
+export async function carregarMapa(id) {
+  const meta = INDICE.mapas.find((m) => m.id === id);
+  if (!meta) return null;
+  return (await carregarModulo(modulosMapas, `./mapas/${meta.arquivo}.js`)).find((m) => m.id === id) ?? null;
+}
+
 export async function carregarMapas() {
   const listas = await Promise.all(Object.keys(modulosMapas).map((c) => carregarModulo(modulosMapas, c)));
   return listas.flat();

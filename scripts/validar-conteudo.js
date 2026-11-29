@@ -110,7 +110,7 @@ export async function validarConteudo() {
   const { default: modelos } = await importar(path.join(pasta('redacao'), 'modelos.js'));
   for (const m of modelos) if (!idsTemas.has(m.temaId)) erros.push(`modelo ${m.id}: tema inexistente ${m.temaId}`);
 
-  const { default: baralhos } = await importar(path.join(raiz, 'src/conteudo/flashcards.js'));
+  const baralhos = [...(await importar(path.join(raiz, 'src/conteudo/flashcards.js'))).default, ...(await importar(path.join(raiz, 'src/conteudo/flashcards-derivados.js'))).default];
   for (const b of baralhos) {
     if (!DISCIPLINAS[b.disciplina]) erros.push(`baralho ${b.id}: disciplina inválida`);
     for (const c of b.cartoes) if (!c.frente?.trim() || !c.verso?.trim()) erros.push(`baralho ${b.id}: cartão vazio`);

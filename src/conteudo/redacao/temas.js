@@ -1,5 +1,6 @@
 // Temas oficiais (títulos públicos divulgados pelo Inep) e temas autorais com textos motivadores escritos pela plataforma. RNCWEB
 // Os textos motivadores oficiais têm direitos de terceiros; para eles, apontamos para o acervo do Inep.
+import maisTemas from './temas-2.js';
 const oficial = (ano, titulo, extra = {}) => ({ id: `of-${ano}${extra.sufixo ?? ''}`, ano, titulo, oficial: true, aplicacao: extra.aplicacao ?? 'Aplicação regular', eixo: extra.eixo ?? 'cidadania' });
 
 export const TEMAS_OFICIAIS = [
@@ -140,7 +141,7 @@ export const TEMAS_AUTORAIS = [
   ])
 ];
 
-export const TEMAS = [...TEMAS_OFICIAIS, ...TEMAS_AUTORAIS];
+export const TEMAS = [...TEMAS_OFICIAIS, ...TEMAS_AUTORAIS, ...maisTemas];
 
 export const EIXOS = {
   educacao: 'Educação', saude: 'Saúde', tecnologia: 'Tecnologia e mídia digital', ambiente: 'Meio ambiente', cidadania: 'Cidadania e direitos',

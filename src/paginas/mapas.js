@@ -3,7 +3,7 @@ import { html, bruto, $, escapar } from '../nucleo/html.js';
 import { icone } from '../nucleo/icones.js';
 import { INDICE } from '../conteudo/indice.gerado.js';
 import { AREAS, nomeDisciplina } from '../conteudo/catalogo.js';
-import { carregarMapas } from '../conteudo/carregar.js';
+import { carregarMapa } from '../conteudo/carregar.js';
 import { iniciarCronometro } from '../servicos/cronometro.js';
 
 const LARGURA_NIVEL = 230;
@@ -69,7 +69,7 @@ function listaAcessivel(no) {
 }
 
 async function visualizar(alvo, id) {
-  const mapa = (await carregarMapas()).find((m) => m.id === id);
+  const mapa = await carregarMapa(id);
   if (!mapa) { alvo.innerHTML = '<section class="pagina vazio"><strong>Mapa não encontrado.</strong><a class="botao" href="#/mapas">Ver mapas</a></section>'; return; }
   const pararCronometro = iniciarCronometro({ tipo: 'revisao', disciplina: mapa.disciplina, area: mapa.area, titulo: mapa.titulo });
   const recolhidos = new Set();
@@ -184,11 +184,16 @@ function lista(alvo) {
     <section class="pagina">
       <header class="cabecalho-pagina"><div><p class="sobretitulo">Mapas mentais</p><h1>Veja o assunto <em>inteiro</em> de uma vez</h1>
         <p>Mapas interativos que organizam conceitos em hierarquia. Ótimos para revisar antes da prova e para enxergar conexões entre tópicos.</p></div></header>
+      <p class="nota-honesta">${bruto(icone('info'))}<span>${INDICE.mapas.filter((m) => !m.derivado).length} mapas foram desenhados à mão; os outros ${INDICE.mapas.filter((m) => m.derivado).length} são montados automaticamente a partir das seções, termos-chave, fórmulas e resumos de cada aula (e um mapa-índice por disciplina).</span></p>
       ${INDICE.mapas.length ? AREAS.map((a) => {
         const mapas = INDICE.mapas.filter((m) => m.area === a.id);
         if (!mapas.length) return '';
+        const cartao = (m) => html`<a class="cartao-item" href="#/mapas/${m.id}">${bruto(icone('nos', 'ic-grande'))}<h3>${m.titulo}</h3><p>${nomeDisciplina(m.disciplina)} · ${m.nos} conceitos</p></a>`;
+        const manuais = mapas.filter((m) => !m.derivado);
+        const derivados = mapas.filter((m) => m.derivado);
         return html`<section class="secao" data-area="${a.id}" style="margin-bottom:22px"><div class="titulo-secao"><h2>${a.nome}</h2></div>
-          <div class="grade-cartoes">${mapas.map((m) => html`<a class="cartao-item" href="#/mapas/${m.id}">${bruto(icone('nos', 'ic-grande'))}<h3>${m.titulo}</h3><p>${nomeDisciplina(m.disciplina)} · ${m.nos} conceitos</p></a>`)}</div></section>`;
+          ${manuais.length ? html`<div class="grade-cartoes">${manuais.map(cartao)}</div>` : ''}
+          ${derivados.length ? html`<details class="cadernos" style="margin-top:12px"><summary>${derivados.length} mapas montados a partir das aulas</summary><div class="grade-cartoes" style="margin-top:12px">${derivados.map(cartao)}</div></details>` : ''}</section>`;
       }) : html`<div class="vazio"><strong>Nenhum mapa publicado ainda.</strong></div>`}
     </section>`;
 }
